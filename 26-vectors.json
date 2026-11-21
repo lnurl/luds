@@ -325,7 +325,7 @@
     "ck1": "ck180k27y277evj8xahl08hsrp7vm3ut23d5k899nxf5lqu5nlmdvevm3wl6l3t0f9peyuqkf942h0z40h72d7nj492pdg6a08d6fe0gv8ahjaw8ly05khj3k5phjgl3fzf3pq2dch6qvf9f9h990auf3wesulmkpgq"
   },
   "registration": {
-    "description": "Proofs for username alice at derivation[1]'s domain, in order: register against account 0 share 0's cx1, update to share 1's cx1 (sig by the key on file, newsig by the new cx1's key over the register message), then unregister with share 1's key, now on file. Signed BIP-340 with an all-zero aux_rand by each share's own key p, verified against x(P) of its cx1.",
+    "description": "Proofs for username alice at derivation[1]'s domain, in order: register against account 0 share 0's cx1, update to share 1's cx1 (sig by the key on file, newsig by the new cx1's key over the register message), then unregister with share 1's key, now on file. Signed BIP-340 with an all-zero aux_rand by each share's own key p, verified against x(P) of its cx1. The two refused registers are unrelated to those and to each other: both are sent to derivation[0]'s domain, each against a cx1 registered nowhere, account 0's share 0 and share 1 (error true: any reason). refused_username names eve+label with a proof that verifies: the SERVICE refuses it, without stripping the +label, since a username is a-z0-9-_. only. refused_sig names eve with a sig by the cx1's own key over signed_message, the register message for derivation[1]'s domain: it does not verify against message, the one this SERVICE builds from its own domain.",
     "username": "alice",
     "domain": "cash.example.com",
     "cx1": "cx18aghckkhav720au2580rzzp22htwhk93lk2nasejseld6xnlswfs87hlh8emj9p4mg3mkrqyqhlufhj2lk0pjnfufwd89xz3cz9lt0csjgye9y",
@@ -351,6 +351,26 @@
       "message": "LNURLcash:unregister:cash.example.com:alice",
       "digest": "dc12e80f7d0486fab791c743688e54bcc759111722d80dfa5fa70586a7d9d9d9",
       "sig": "99211b14bc49b0c188f5be8743db4a7885de83755fa88804ff39c9ffeabe48a6ce61b677d6c7faa9794e90302f888afd2c74dbc33d08e41c905d4276b4e4f831"
+    },
+    "refused_username": {
+      "username": "eve+label",
+      "domain": "mint.example",
+      "cx1": "cx1w7dtlat4n5zkk3m4ms8wfgmn3j6dymx0rz653v0dqvtm4k0xr5dsxhss8rzzk93hlw85v4j0ahguwchu3zm70nr4g6hxd50m4dlyftle95ayjt",
+      "message": "LNURLcash:register:mint.example:eve+label:cx1w7dtlat4n5zkk3m4ms8wfgmn3j6dymx0rz653v0dqvtm4k0xr5dsxhss8rzzk93hlw85v4j0ahguwchu3zm70nr4g6hxd50m4dlyftle95ayjt",
+      "digest": "bc2c1f17d6cc83877a3c9ca3711690e2669b8210737242d0785c7aa90ac99542",
+      "sig": "87f0225a4e4661b9e555f9f7d04fd5ce959be0e86cc04f1d9a7460a7a91213f15bc78d4d7f3a7401fb631556211896e7798de85d27b2282706e62a691240e8bb",
+      "error": true
+    },
+    "refused_sig": {
+      "username": "eve",
+      "domain": "mint.example",
+      "cx1": "cx1fegssmsj89xv8p5j5ex72let40hsrjkevyedeqjkpa60zsyre7pqywdnna7l0es342kp82vljmggcqkpfvn7haj8g8vghh0c6xxm0aa55y0rvh",
+      "message": "LNURLcash:register:mint.example:eve:cx1fegssmsj89xv8p5j5ex72let40hsrjkevyedeqjkpa60zsyre7pqywdnna7l0es342kp82vljmggcqkpfvn7haj8g8vghh0c6xxm0aa55y0rvh",
+      "digest": "6b8313855be8bee91b820e247bd3158468e94868adeeac0f1b3a63bcdfaff6fd",
+      "signed_message": "LNURLcash:register:cash.example.com:eve:cx1fegssmsj89xv8p5j5ex72let40hsrjkevyedeqjkpa60zsyre7pqywdnna7l0es342kp82vljmggcqkpfvn7haj8g8vghh0c6xxm0aa55y0rvh",
+      "signed_digest": "c1e30799d2357e943bc4dcc600f82e40e7ad973f9b0cede6da1ea1f1ee983228",
+      "sig": "34b599c6a7f2a2cc5744577acbfa5e3387088625a8015b4c3f19a8bb1eb85173a0a4b1b8e613a743344e5e934f4a8b1fdc763f6d803e6fd0e59fca1da938eff0",
+      "error": true
     }
   }
 }
