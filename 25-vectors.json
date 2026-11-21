@@ -119,7 +119,7 @@
     }
   },
   "fees": {
-    "description": "Mint fees parsing (null: the fee is unknown), the credit at minting, and a split's and a merge's outputs (error true: any reason).",
+    "description": "Mint fees parsing (null: the fee is unknown), the credit at minting, and a swap's outputs (error true: any reason).",
     "parse": [
       {
         "text_plain": "a mint",
@@ -177,41 +177,86 @@
         "credited_msat": 2100000000
       }
     ],
-    "split": [
+    "swap": [
       {
-        "value_in_msat": 10000000,
-        "amount_msat": 4000000,
+        "values_in_msat": [
+          10000000
+        ],
+        "amounts_msat": [
+          4000000
+        ],
         "base_fee_msat": 1000,
-        "p1_msat": 4000000,
-        "p2_msat": 5999000
+        "values_out_msat": [
+          4000000,
+          5999000
+        ]
       },
       {
-        "value_in_msat": 10000000,
-        "amount_msat": 4000500,
+        "values_in_msat": [
+          4000000,
+          5999000
+        ],
+        "amounts_msat": [],
+        "base_fee_msat": 1000,
+        "values_out_msat": [
+          10000000
+        ]
+      },
+      {
+        "values_in_msat": [
+          4000000,
+          5999000
+        ],
+        "amounts_msat": [
+          3000000,
+          2000000
+        ],
+        "base_fee_msat": 1000,
+        "values_out_msat": [
+          3000000,
+          2000000,
+          4998000
+        ]
+      },
+      {
+        "values_in_msat": [
+          3000000,
+          2000000,
+          4998000
+        ],
+        "amounts_msat": [
+          6000000
+        ],
+        "base_fee_msat": 1000,
+        "values_out_msat": [
+          6000000,
+          3999000
+        ]
+      },
+      {
+        "values_in_msat": [
+          10000000
+        ],
+        "amounts_msat": [
+          4000500
+        ],
         "base_fee_msat": 1000,
         "error": true
       },
       {
-        "value_in_msat": 10000000,
-        "amount_msat": 9999000,
-        "base_fee_msat": 1000,
-        "error": "insufficient value"
-      }
-    ],
-    "merge": [
-      {
         "values_in_msat": [
-          1000000,
-          2000000,
-          3000000
+          10000000
+        ],
+        "amounts_msat": [
+          9999000
         ],
         "base_fee_msat": 1000,
-        "value_out_msat": 6002000
+        "error": "insufficient value"
       }
     ]
   },
   "transcripts": {
-    "description": "In order, at a SERVICE on mint.example with Mint fees: 1000,0, whose bearer note holds 10000000 msat. Certificates are by the certificates key at t = 1800000000; <pr> is any BOLT-11 invoice for the note's value, <verify> the unguessable verify URL its melt returns and <preimage> the preimage of <pr>; an event step marks something that happens outside the requests. Key-path notes are A (key_path_spend's) and B, C, D, unknown, each with sk sha256(\"LUD-25 transcript note <name>\").",
+    "description": "In order, at a SERVICE on mint.example with Mint fees: 1000,0, whose bearer note holds 10000000 msat. Certificates are by the certificates key at t = 1800000000; <pr> is any BOLT-11 invoice for the note's value, <verify> the unguessable verify URL its melt returns and <preimage> the preimage of <pr>; <reason> is any reason; a POST step lists its form-encoded body; an event step marks something that happens outside the requests. Key-path notes are A (key_path_spend's) and B to I and unknown, each with sk sha256(\"LUD-25 transcript note <name>\").",
     "steps": [
       {
         "request": "GET https://mint.example/.well-known/lnurlp/mint",
@@ -248,32 +293,98 @@
         }
       },
       {
-        "request": "GET https://mint.example/w/cb?k1=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f&p1=cp1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0sxpcl6z",
+        "request": "GET https://mint.example/w/cb?k1=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f&p=cp1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0sxpcl6z",
         "response": {
-          "status": "OK",
-          "c": "cs100u1ldlaj5t66rvrd4y2m799xusp89yw4n6g54wyj7l2czv8tjtc46w84jk252fl2h7wtgzxs5ud37wkmc8f9lzd0crluktf8wp9j7l7klspddyayqqr63f6k"
+          "status": "ERROR",
+          "reason": "<reason>"
         }
       },
       {
-        "request": "GET https://mint.example/w/cb?k1=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f&p1=cp1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0sxpcl6z",
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f&p=cp1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0sxpcl6z",
         "response": {
           "status": "OK",
-          "c": "cs100u1ldlaj5t66rvrd4y2m799xusp89yw4n6g54wyj7l2czv8tjtc46w84jk252fl2h7wtgzxs5ud37wkmc8f9lzd0crluktf8wp9j7l7klspddyayqqr63f6k"
+          "c": [
+            "cs100u1ldlaj5t66rvrd4y2m799xusp89yw4n6g54wyj7l2czv8tjtc46w84jk252fl2h7wtgzxs5ud37wkmc8f9lzd0crluktf8wp9j7l7klspddyayqqr63f6k"
+          ]
         }
       },
       {
-        "request": "GET https://mint.example/w/cb?k1=ck1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0lcdy378rtefeae4mt8r7xk75z4mc0r7n8yykwkltlvndug8ytlem7pkmqwa3yhughhtdktmlqg30rs2kf7nx4stm6tnpkd3awk3vq6smm20wz&amount=4000000&p1=cp1tnjczm80mm4kmwjkhfdn9m2wevx828wqz87zv2zqzswayhmnczzqqw55gm&p2=cp1qzzqnrusuc52fxrepgd2kjqadsdj56lf4jfwuppsn93rvprrqvhqplgfz3",
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f&p=cp1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0sxpcl6z",
         "response": {
           "status": "OK",
-          "c": "cs40u1qj42vlx485a9mrtafpf2e4fzc5ny4ng806vmqnv0sj8yktukp3shcyqw79u77ezj0wv4z0xp6u95586t7y04hvaul0awmtn6c2kk6fgpddyayqquyq8ev",
-          "c2": "cs59990n14dhjhl4tz9yeg6qlqustzzvulg25hwnz7q82525kzwf55q8wjr295enchcty379jf3t8mxnxs4rsct9rzhn2q5ytc3khmrvgtvtmkdgpddyayqq0a0cnw"
+          "c": [
+            "cs100u1ldlaj5t66rvrd4y2m799xusp89yw4n6g54wyj7l2czv8tjtc46w84jk252fl2h7wtgzxs5ud37wkmc8f9lzd0crluktf8wp9j7l7klspddyayqqr63f6k"
+          ]
         }
       },
       {
-        "request": "GET https://mint.example/w/cb?k1=ck1tnjczm80mm4kmwjkhfdn9m2wevx828wqz87zv2zqzswayhmnczzz5r6guhdk9722shf42f44vjuzlvlxrt4eurjrl5gx7n25gwq06kv8aqknwxpakzrlll274aahsxqv7q3qx047tlvu2pvk5ltpl5js5gqaqxph&k1=ck1qzzqnrusuc52fxrepgd2kjqadsdj56lf4jfwuppsn93rvprrqvhd097j8nnj0unw6dczh9zmtf8xk94cmusz3muqndvg973y4tlvalqmjay290hegkmrutgrzewqylxrhx05xjptguq8wtjwc2yxpd63d5480eel&p1=cp1rj8xfzye0uaeg2c67vh9mzeus93ey4ujgk4qtdryh2pkw7w3z59shmg4ny",
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=ck1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0lcdy378rtefeae4mt8r7xk75z4mc0r7n8yykwkltlvndug8ytlem7pkmqwa3yhughhtdktmlqg30rs2kf7nx4stm6tnpkd3awk3vq6smm20wz&p=cp1tnjczm80mm4kmwjkhfdn9m2wevx828wqz87zv2zqzswayhmnczzqqw55gm&amount=4000000&p=cp1qzzqnrusuc52fxrepgd2kjqadsdj56lf4jfwuppsn93rvprrqvhqplgfz3&amount=5999000",
+        "response": {
+          "status": "ERROR",
+          "reason": "<reason>"
+        }
+      },
+      {
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=ck1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0lcdy378rtefeae4mt8r7xk75z4mc0r7n8yykwkltlvndug8ytlem7pkmqwa3yhughhtdktmlqg30rs2kf7nx4stm6tnpkd3awk3vq6smm20wz&p=cp1tnjczm80mm4kmwjkhfdn9m2wevx828wqz87zv2zqzswayhmnczzqqw55gm&amount=4000000&p=cp1qzzqnrusuc52fxrepgd2kjqadsdj56lf4jfwuppsn93rvprrqvhqplgfz3",
         "response": {
           "status": "OK",
-          "c": "cs100u1eccz60ln0cmxphq7p7jzu7cj9enrxn6qalsustatrggja3w82ws8ehjnkr2y69tcn23evcn93pcsrpq03tht89ej9n8chqk6k4r0qnqpddyayqq79adug"
+          "c": [
+            "cs40u1qj42vlx485a9mrtafpf2e4fzc5ny4ng806vmqnv0sj8yktukp3shcyqw79u77ezj0wv4z0xp6u95586t7y04hvaul0awmtn6c2kk6fgpddyayqquyq8ev",
+            "cs59990n14dhjhl4tz9yeg6qlqustzzvulg25hwnz7q82525kzwf55q8wjr295enchcty379jf3t8mxnxs4rsct9rzhn2q5ytc3khmrvgtvtmkdgpddyayqq0a0cnw"
+          ]
+        }
+      },
+      {
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=ck1tnjczm80mm4kmwjkhfdn9m2wevx828wqz87zv2zqzswayhmnczzz5r6guhdk9722shf42f44vjuzlvlxrt4eurjrl5gx7n25gwq06kv8aqknwxpakzrlll274aahsxqv7q3qx047tlvu2pvk5ltpl5js5gqaqxph&k1=ck1qzzqnrusuc52fxrepgd2kjqadsdj56lf4jfwuppsn93rvprrqvhd097j8nnj0unw6dczh9zmtf8xk94cmusz3muqndvg973y4tlvalqmjay290hegkmrutgrzewqylxrhx05xjptguq8wtjwc2yxpd63d5480eel&p=cp1kfwzmrgjcrxp0zwewdq6cv092t9h290qmgmhv6y77rqtk908pnssluprh6&amount=3000000&p=cp190skny5cczefpnjhxpuydhpvnp5r58aencxyfvsrz9gldju8n68q0xg3cu&amount=2000000&p=cp14mf9pt6jmpkkupq89hhqyuffx3hqvzgqmdzajpl52lmwzd3q5r7shcefqw",
+        "response": {
+          "status": "OK",
+          "c": [
+            "cs30u1dcaxy6j53hle8ze3nnyt424lkev3a4dnz99yjhv2mfps6kakg9yh03z9san3rhlg4yk94u85svnw54e3khc8hjugjvstajjrnph0h8cqddyayqqkqq960",
+            "cs20u1smrmv8jvfw6ry6exscy8mx4lrkrlj4cyqmtcz0d8kgu7cmds5d98lq0xeeu8nuf0mrvynm2p9drdwlemendvzc8qwkt0xllaen8jjfsqddyayqqf73868",
+            "cs49980n1xddwlfrlr96n4ejmyqqjwm9258pl9nt6n356lkpenyym9wydm0czyc5ufqt4wztce4mr4hf2ymf54p7kzg84p0f466cwyplzufgfxfgpddyayqqlclekq"
+          ]
+        }
+      },
+      {
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=ck1tnjczm80mm4kmwjkhfdn9m2wevx828wqz87zv2zqzswayhmnczzz5r6guhdk9722shf42f44vjuzlvlxrt4eurjrl5gx7n25gwq06kv8aqknwxpakzrlll274aahsxqv7q3qx047tlvu2pvk5ltpl5js5gqaqxph&k1=ck1qzzqnrusuc52fxrepgd2kjqadsdj56lf4jfwuppsn93rvprrqvhd097j8nnj0unw6dczh9zmtf8xk94cmusz3muqndvg973y4tlvalqmjay290hegkmrutgrzewqylxrhx05xjptguq8wtjwc2yxpd63d5480eel&p=cp190skny5cczefpnjhxpuydhpvnp5r58aencxyfvsrz9gldju8n68q0xg3cu&amount=2000000&p=cp1kfwzmrgjcrxp0zwewdq6cv092t9h290qmgmhv6y77rqtk908pnssluprh6&amount=3000000&p=cp14mf9pt6jmpkkupq89hhqyuffx3hqvzgqmdzajpl52lmwzd3q5r7shcefqw",
+        "response": {
+          "status": "ERROR",
+          "reason": "already in use"
+        }
+      },
+      {
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=ck1kfwzmrgjcrxp0zwewdq6cv092t9h290qmgmhv6y77rqtk908pnsmngy35ykt56v7wju2f78k4l624q7z43394pa2erefchnc2e3stwas8fdzg5k3t97vreutupd72uz4h2dw7y00mng5773s45kuhztvtgq63ets&k1=ck190skny5cczefpnjhxpuydhpvnp5r58aencxyfvsrz9gldju8n68r2p0fsf7s0gwq622cjmt5yw53p2lt29mm9q8hz2egye3xsmp9tqkltwlyspexqckc4274yymj3y9jc5aq47lf92z66xa24mxh3x2maya0hyvu&k1=ck14mf9pt6jmpkkupq89hhqyuffx3hqvzgqmdzajpl52lmwzd3q5r738hfg8vjxa5mtprmdf5xeca609tqvg9m8rxpqduq9hkfd7ugxzsg3766ppsxyvf5prxkl204df93yvftgrwtml0qykyhe00lj3ddnf5qfm9pa&p=cp15ls06lkj3nlv2yj739egxlsyen2mm488ldz05vnjxx47mv55nyxq8lk9vz&amount=6000000&p=cp1zdg435g7j8ut79wt2m635qmfg5x25m40v0ggmyhqglwlljnwpzrqggeqrf",
+        "response": {
+          "status": "OK",
+          "c": [
+            "cs60u1mqlp7dk4vszmp02057vewn0gkp4zre38864w3jd3yt4pms9meuhq58qhmnhwvvkr2fkmlsp9flutq8ezvnh03ymv4ngfskk3cp2px8spddyayqq74wppq",
+            "cs39990n1yduym7a7hla5a6he4snvez4r9nmh6nhgurmg20pquysjwsqwf4zrmpr450cfqk2ths0vqek5z0pu2tf74505epn7vdwmda6pspl60jcqddyayqqe8z3ht"
+          ]
+        }
+      },
+      {
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=ck15ls06lkj3nlv2yj739egxlsyen2mm488ldz05vnjxx47mv55nyxvsnv0hr6wkpsv5jw7237cml5wpl4se406vg5vuzqn0sf7mtg9h4cgv3lmdeknkpd2lpta0phznnzdwx0pgy0hvmkwvl8ehtmhxqw99csxgy0a&k1=ck1zdg435g7j8ut79wt2m635qmfg5x25m40v0ggmyhqglwlljnwpzrgfgu9ysadra7fl958vk7037xuxtmxywumlkpuapn7kf8d22tt5tmy80sy4f5el90kq84thpgkqapmnaawt245peuf44qshhhy4an4xqh768av&p=cp1rj8xfzye0uaeg2c67vh9mzeus93ey4ujgk4qtdryh2pkw7w3z59shmg4ny",
+        "response": {
+          "status": "OK",
+          "c": [
+            "cs100u1eccz60ln0cmxphq7p7jzu7cj9enrxn6qalsustatrggja3w82ws8ehjnkr2y69tcn23evcn93pcsrpq03tht89ej9n8chqk6k4r0qnqpddyayqq79adug"
+          ]
+        }
+      },
+      {
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=ck1rj8xfzye0uaeg2c67vh9mzeus93ey4ujgk4qtdryh2pkw7w3z59jetzmzm4469nhghpz8r8ky8grfwmatlp3fja4nmljn3y6l6h5fl3czn0tfz35mlzxy8hu7wcm9r7vcvjrkrwlr4sz8lfyzyndswwmsq0w6z77&pr=<pr>",
+        "response": {
+          "status": "ERROR",
+          "reason": "<reason>"
         }
       },
       {
@@ -297,7 +408,8 @@
         }
       },
       {
-        "request": "GET https://mint.example/w/cb?k1=ck1rj8xfzye0uaeg2c67vh9mzeus93ey4ujgk4qtdryh2pkw7w3z59jetzmzm4469nhghpz8r8ky8grfwmatlp3fja4nmljn3y6l6h5fl3czn0tfz35mlzxy8hu7wcm9r7vcvjrkrwlr4sz8lfyzyndswwmsq0w6z77&p1=cp13nscqrztv4pwlf6gjewfzzpsz9sm8jx4cjenn3mtz4wdhudzc9qq88m6c9",
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=ck1rj8xfzye0uaeg2c67vh9mzeus93ey4ujgk4qtdryh2pkw7w3z59jetzmzm4469nhghpz8r8ky8grfwmatlp3fja4nmljn3y6l6h5fl3czn0tfz35mlzxy8hu7wcm9r7vcvjrkrwlr4sz8lfyzyndswwmsq0w6z77&p=cp13nscqrztv4pwlf6gjewfzzpsz9sm8jx4cjenn3mtz4wdhudzc9qq88m6c9",
         "response": {
           "status": "ERROR",
           "reason": "pending"
@@ -345,7 +457,8 @@
         }
       },
       {
-        "request": "GET https://mint.example/w/cb?k1=ck1rj8xfzye0uaeg2c67vh9mzeus93ey4ujgk4qtdryh2pkw7w3z59jetzmzm4469nhghpz8r8ky8grfwmatlp3fja4nmljn3y6l6h5fl3czn0tfz35mlzxy8hu7wcm9r7vcvjrkrwlr4sz8lfyzyndswwmsq0w6z77&p1=cp13nscqrztv4pwlf6gjewfzzpsz9sm8jx4cjenn3mtz4wdhudzc9qq88m6c9",
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=ck1rj8xfzye0uaeg2c67vh9mzeus93ey4ujgk4qtdryh2pkw7w3z59jetzmzm4469nhghpz8r8ky8grfwmatlp3fja4nmljn3y6l6h5fl3czn0tfz35mlzxy8hu7wcm9r7vcvjrkrwlr4sz8lfyzyndswwmsq0w6z77&p=cp13nscqrztv4pwlf6gjewfzzpsz9sm8jx4cjenn3mtz4wdhudzc9qq88m6c9",
         "response": {
           "status": "ERROR",
           "reason": "already in use"
