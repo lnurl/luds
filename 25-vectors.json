@@ -256,7 +256,7 @@
     ]
   },
   "transcripts": {
-    "description": "In order, at a SERVICE on mint.example with Mint fees: 1000,0, whose bearer note holds 10000000 msat. Certificates are by the certificates key at t = 1800000000; <pr> is any BOLT-11 invoice for the note's value, <verify> the unguessable verify URL its melt returns and <preimage> the preimage of <pr>; <reason> is any reason; a POST step lists its form-encoded body; an event step marks something that happens outside the requests. Key-path notes are A (key_path_spend's) and B to I and unknown, each with sk sha256(\"LUD-25 transcript note <name>\").",
+    "description": "In order, at a SERVICE on mint.example with Mint fees: 1000,0, whose bearer note holds 10000000 msat. Certificates are by the certificates key at t = 1800000000; <pr> is any BOLT-11 invoice for the note's value or without an amount, <verify> the unguessable verify URL its melt returns and <preimage> the preimage of <pr>; <reason> is any reason; a POST step lists its form-encoded body; an event step marks something that happens outside the requests. Key-path notes are A (key_path_spend's) and B to I and unknown, each with sk sha256(\"LUD-25 transcript note <name>\").",
     "steps": [
       {
         "request": "GET https://mint.example/.well-known/lnurlp/mint",
