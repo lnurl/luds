@@ -1,7 +1,7 @@
 {
-  "description": "LUD-25 test vectors. Hex values are big-endian byte strings unless noted. Every spend was accepted, or refused where marked, by Bitcoin Core's interpreter (libbitcoinkernel) against the canonical spend transaction.",
+  "description": "LUD-25 test vectors. Hex values are big-endian byte strings unless noted. Every spend is judged by Bitcoin Core's interpreter (libbitcoinkernel) against the canonical spend transaction: consensus gives its verdict where a spend lists one, and accepted otherwise. expect is SERVICE's verdict, keyed by its clock where time matters.",
   "key_path_spend": {
-    "description": "ck1 for an arbitrary key-path note, signed with an all-zero aux_rand. The same ck1 fails at any other domain.",
+    "description": "ck1 for an arbitrary key-path note, signed with an all-zero aux_rand. The same ck1 fails at any other domain. prevout_txid is serialized as is, in sighash and transaction alike; a displayed txid is its reverse.",
     "sk": "3616b02290a133da73e758a54dbff1bf6439b4067a820cb51ca873fa4a13a96a",
     "Q": "690ac33892c64aa53874b0066ab1332f0ef45cb7c0e017eae0828916f52aa99f",
     "cp1": "cp1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0sxpcl6z",
@@ -28,7 +28,7 @@
     "ck1": "ck1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0lcdy378rtefeae4mt8r7xk75z4mc0r7n8yykwkltlvndug8ytlem7pkmqwa3yhughhtdktmlqg30rs2kf7nx4stm6tnpkd3awk3vq6smm20wz"
   },
   "certificates": {
-    "description": "cs1 certificates from an arbitrary SERVICE key, signed for domain mint.example at t = 1800000000. The amount changes both the signed message and cs1's human-readable part; the domain and t change the signed message. Signatures are r || s || recovery-id; the cs1 payload appends u32 t, big-endian.",
+    "description": "cs1 certificates from an arbitrary SERVICE key, signed for domain mint.example at t = 1800000000. The amount changes both the signed message and cs1's human-readable part; the domain and t change the signed message. Signatures are r || s || recovery-id; the cs1 payload appends u32 t, big-endian. hrp maps a human-readable part to amount_msat (null: refused); same_as_first is the first case's certificate with its amount written in p, valid alike. refused is the first case's certificate with recovery-id 4.",
     "service_sk": "a8358061952ee158b42ffe1607c00adda3e63098247f837f08a4ef9492b4f798",
     "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
     "Q": "690ac33892c64aa53874b0066ab1332f0ef45cb7c0e017eae0828916f52aa99f",
@@ -50,10 +50,21 @@
         "signature": "4e72df8e2024cdb6e6e1a031306d48327aae0b4dce0b11ca959a3ee2cc69931f5e78d03c462983a2238ccbacd47722f8881eb65c89a3b0f8f4dcc67cc49a1f2d01",
         "cs1": "cs210u1feedlr3qynxmdehp5qcnqm2gxfa2uz6dec93rj54nglw9nrfjv04u7xs83rznqazywxvhtx5wu303zq7kewgngaslr6de3nucjdp7tgpddyayqqergmft"
       }
-    ]
+    ],
+    "hrp": {
+      "cs10n": 1000,
+      "cs10000p": 1000,
+      "cs210u": 21000000,
+      "cs1": 100000000000,
+      "cs": null,
+      "cs0n": null,
+      "cs15p": null
+    },
+    "same_as_first": "cs10000p1qtyekghmuysd2eu3qwtgg9v47hxlsa64lcd2l7v2rnrcqagccl8st2cav4as2pewnghel0mm0u88ql2qle03z6gyu34h84vsn6ky67gpddyayqqadhs84",
+    "refused": "cs10n1qtyekghmuysd2eu3qwtgg9v47hxlsa64lcd2l7v2rnrcqagccl8st2cav4as2pewnghel0mm0u88ql2qle03z6gyu34h84vsn6ky67gyddyayqqf2lw29"
   },
   "bearer_note": {
-    "description": "A bearer note: both short forms, its full cw1, and a cs1 from the certificates SERVICE key. The hex preimage and the cw1 are the same spend and open Q at any domain.",
+    "description": "A bearer note: both short forms, its full cw1, and a cs1 from the certificates SERVICE key. The hex preimage and the cw1 are the same spend and open Q at any domain. claims are the same spend claiming a time, which consensus accepts and SERVICE judges against its own clock, the note credited at 1799999000: an nLockTime and a BIP-68 relative lock of 1024 seconds, then a block height and a block count.",
     "preimage": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
     "h": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
     "leaf": "a820630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd87",
@@ -72,7 +83,31 @@
       "signature": "3057392135669d5cbb19397762fb5a16a3fbe23a684f8d2a0848858dd4bc72ff4727d441ec50a0a987450a090533067dd4ff870a7928ad9bb96845f06890074301",
       "cs1": "cs10n1xptnjgf4v6w4ewce89mk9766z63lhc36dp8c62sgfzzcm49uwtl5wf75g8k9pg9fsazs5zg9xvr8m48lsu98j29dnwuks30sdzgqwscpddyayqqc3yf72"
     },
-    "note_url": "lnurlw://mint.example/w?k1=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f&c=cs10n1xptnjgf4v6w4ewce89mk9766z63lhc36dp8c62sgfzzcm49uwtl5wf75g8k9pg9fsazs5zg9xvr8m48lsu98j29dnwuks30sdzgqwscpddyayqqc3yf72"
+    "note_url": "lnurlw://mint.example/w?k1=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f&c=cs10n1xptnjgf4v6w4ewce89mk9766z63lhc36dp8c62sgfzzcm49uwtl5wf75g8k9pg9fsazs5zg9xvr8m48lsu98j29dnwuks30sdzgqwscpddyayqqc3yf72",
+    "claims": [
+      {
+        "locktime": 1800000000,
+        "sequence": 4194306,
+        "cw1": "cw1ddyayqqqgqqqyqpr4qsxxrwd99nvgvmxjyf9gj9mkfd5laqj5jw8xtdjez4urwzcr0t3phv8qqsuq5yjnd6vrgzf2jmckjmqxh5h5hs83fdq728vjm2500lwnt8gqwkqqqsqqqgzqvzq2ps8pqys5zcvp58q7yq3zgf3g9gkzuvpjxsmrsw3u8c8s0fg6",
+        "expect": {
+          "1799999999": "refused",
+          "1800000000": "refused",
+          "1800000024": "accepted"
+        }
+      },
+      {
+        "locktime": 500000,
+        "sequence": 4294967295,
+        "cw1": "cw1qqr6zg8lllll7qpr4qsxxrwd99nvgvmxjyf9gj9mkfd5laqj5jw8xtdjez4urwzcr0t3phv8qqsuq5yjnd6vrgzf2jmckjmqxh5h5hs83fdq728vjm2500lwnt8gqwkqqqsqqqgzqvzq2ps8pqys5zcvp58q7yq3zgf3g9gkzuvpjxsmrsw3u8cg6jdcy",
+        "expect": "refused"
+      },
+      {
+        "locktime": 0,
+        "sequence": 1,
+        "cw1": "cw1qqqqqqqqqqqqzqpr4qsxxrwd99nvgvmxjyf9gj9mkfd5laqj5jw8xtdjez4urwzcr0t3phv8qqsuq5yjnd6vrgzf2jmckjmqxh5h5hs83fdq728vjm2500lwnt8gqwkqqqsqqqgzqvzq2ps8pqys5zcvp58q7yq3zgf3g9gkzuvpjxsmrsw3u8c4kuqza",
+        "expect": "refused"
+      }
+    ]
   },
   "timelock_note": {
     "description": "Leaf <T> OP_CHECKLOCKTIMEVERIFY OP_DROP <pk> OP_CHECKSIG under BIP-341's NUMS key, T = 1800000000, signed with an all-zero aux_rand. expect maps the SERVICE's clock to its verdict: the first spend claims T, the second a time before it, which the script refuses.",
@@ -106,6 +141,74 @@
       }
     ]
   },
+  "script_tree": {
+    "description": "Four leaves under BIP-341's NUMS key, tree (hashlock, (op_success, (leaf_version, pubkey_type))), so the control blocks carry merkle paths of one, two and three hashes. hashlock is a bearer-shaped leaf whose h contains 0x50 as pushed data; it is not the bearer note of h, since its control block is not a bearer note's. op_success is OP_SUCCESS80 and leaf_version a leaf of version 0xc2, both accepted by consensus and refused by SERVICE. pubkey_type checks a signature against a 33-byte key, timelock_note's compressed, which consensus and SERVICE accept with any non-empty signature, so WALLET never builds it.",
+    "domain": "mint.example",
+    "tapleaf_hashes": {
+      "hashlock": "722181b15ab60d17c140ab0f76e502de14c0437b271abc5ad206c180318381d3",
+      "op_success": "f933d08853672a2275403f631a185860433b7a30f3dde2a4cbab45ca4cd5b5bf",
+      "leaf_version": "7f2e1235044710205aaec280e6d3075ca84a1b2f239bdcb3fe1db04234142f90",
+      "pubkey_type": "7dfd4330324a8a0c344a787dbdd3c193d679e9f924fd6221dd7470fbc40369ae"
+    },
+    "merkle_root": "9d571093732c6909d66a1d9809f971d210f54cd1378cb5f3ab038c9b3f435ebc",
+    "tweak": "90bc9b786811159267e16b0d301910af81350f5e90db4c365c28e93e894635cb",
+    "Q": "f2c3d49507e0ee31d60beabde1cecb10df8957d80e103af047cf66569e59c804",
+    "cp1": "cp17tpaf9g8urhrr4sta277rnktzr0cj47cpcgr4uz8ean9d8jeeqzqxpykvf",
+    "spends": [
+      {
+        "leaf": "hashlock",
+        "leaf_version": "c0",
+        "script": "a820608302c44d6e2d24969d34232ade4bc124f6fad90a252e3277f4818a17c4508887",
+        "control_block": "c050929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac04631746a53b4191d985ee5d1a254599b2334d3e2c32089640632477defe88a9a",
+        "locktime": 0,
+        "sequence": 4294967295,
+        "witness": [
+          "c17e56ccdede97b2cc75f6859e2d61fed65c6c501027f871a30eeda13efe7b40"
+        ],
+        "cw1": "cw1qqqqqq8lllll7qpr4qsxpqczc3xkutfyj6wngge2me9uzf8kltvs5ffwxfmlfqv2zlz9pzy8qpquq5yjnd6vrgzf2jmckjmqxh5h5hs83fdq728vjm2500lwnt8gqwkqgcchg6jnksv3mxz7uhg6y4zenv3nf5lzcvsgjeqxxfrhmmlg32dqqgxp0etvehk7j7evca0ksk0z6c076ewxc5qsylu8rgcwaksnalnmgqt9v4wg",
+        "consensus": "accepted",
+        "expect": "accepted"
+      },
+      {
+        "leaf": "op_success",
+        "leaf_version": "c0",
+        "script": "50",
+        "control_block": "c050929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac096d6f7bcb542f7fe752898f7c28ac2e87f775916580cccd31352a043ddce0d19722181b15ab60d17c140ab0f76e502de14c0437b271abc5ad206c180318381d3",
+        "locktime": 0,
+        "sequence": 4294967295,
+        "witness": [],
+        "cw1": "cw1qqqqqq8lllll7qqp2qqxrszsj2dhfsdqf92t0z6tvq67j7j7q7995regajtd23ala6dvaqp6cztddaauk4p00ln49zv00s52ct587a6ezevqenxnzdf2qs7aecx3ju3psxc44dsdzlq5p2c0wmjs9hs5cpphkfc6h3ddypkpsqcc8qwnd50yrc",
+        "consensus": "accepted",
+        "expect": "refused"
+      },
+      {
+        "leaf": "leaf_version",
+        "leaf_version": "c2",
+        "script": "51",
+        "control_block": "c250929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac07dfd4330324a8a0c344a787dbdd3c193d679e9f924fd6221dd7470fbc40369aef933d08853672a2275403f631a185860433b7a30f3dde2a4cbab45ca4cd5b5bf722181b15ab60d17c140ab0f76e502de14c0437b271abc5ad206c180318381d3",
+        "locktime": 0,
+        "sequence": 4294967295,
+        "witness": [],
+        "cw1": "cw1qqqqqq8lllll7qqp2yqgrsjsj2dhfsdqf92t0z6tvq67j7j7q7995regajtd23ala6dvaqp6cp7l6sesxf9g5rp5ffu8m0wncxfav70flyj06c3pm468p77yqd56a7fn6zy9xee2yf65q0mrrgv9sczr8darpu7au2jvh269efxdtddlwgscrv26kcx30s2q4v8hdegzmc2vqsmmyudtckkjqmqcqvvrs8fsx33s53",
+        "consensus": "accepted",
+        "expect": "refused"
+      },
+      {
+        "leaf": "pubkey_type",
+        "leaf_version": "c0",
+        "script": "210348711c155a7403e2b10da4a69803a0efb6aa5324e8a25fa774fed47e8da2da88ac",
+        "control_block": "c050929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac07f2e1235044710205aaec280e6d3075ca84a1b2f239bdcb3fe1db04234142f90f933d08853672a2275403f631a185860433b7a30f3dde2a4cbab45ca4cd5b5bf722181b15ab60d17c140ab0f76e502de14c0437b271abc5ad206c180318381d3",
+        "locktime": 0,
+        "sequence": 4294967295,
+        "witness": [
+          "01"
+        ],
+        "cw1": "cw1qqqqqq8lllll7qpryyp5suguz4d8gqlzkyx6ff5cqwswld422vjw3gjl5a60a4r73k3d4z9vqzquq5yjnd6vrgzf2jmckjmqxh5h5hs83fdq728vjm2500lwnt8gqwkq0uhpydgygugzqk4wc2qwd5c8tj5y5xe0ywdaevl7rkcyydq597g0jv7s3pfkw23zw4qr7cc6rpvxqsem0gc08h0z5n96k3w2fn2mt0mjyxqmzk4kp5tuzs9tpamw2qk7znqyx7e8r27945sxcxqrrqup6vqqzqg43m7rs",
+        "consensus": "accepted",
+        "expect": "accepted"
+      }
+    ]
+  },
   "domains": {
     "description": "withdrawLink to domain.",
     "cases": {
@@ -114,12 +217,12 @@
       "https://user:pass@mint.example/w": "mint.example",
       "lnurlw://mint.example/w": "mint.example",
       "LNURL1DP68GURN8GHJ7MTFDE6ZUETCV9KHQMR99AMST60YTL": "mint.example",
-      "https://Bücher.example/w": "xn--bcher-kva.example",
+      "https://BÜCHER.straße.example/w": "xn--bcher-kva.xn--strae-oqa.example",
       "http://MINTMINTMINTMINTMINTMINTMINTMINTMINTMINTMINTMINTMINT4AD.onion/w": "mintmintmintmintmintmintmintmintmintmintmintmintmint4ad.onion"
     }
   },
   "fees": {
-    "description": "Mint fees parsing (null: the fee is unknown), the credit at minting, and a swap's outputs (error true: any reason).",
+    "description": "Mint fees parsing (null: the fee is unknown), the credit at minting (error: the invoice request is refused), and a swap's outputs (error true: any reason).",
     "parse": [
       {
         "text_plain": "a mint",
@@ -175,6 +278,12 @@
         "base_fee_msat": 0,
         "fee_ppm": 999999,
         "credited_msat": 2100000000
+      },
+      {
+        "amount_msat": 1999,
+        "base_fee_msat": 1000,
+        "fee_ppm": 0,
+        "error": "insufficient value"
       }
     ],
     "swap": [
@@ -256,7 +365,7 @@
     ]
   },
   "transcripts": {
-    "description": "In order, at a SERVICE on mint.example with Mint fees: 1000,0, whose bearer note holds 10000000 msat. Certificates are by the certificates key at t = 1800000000; <pr> is any BOLT-11 invoice for the note's value or without an amount, <verify> the unguessable verify URL its melt returns and <preimage> the preimage of <pr>; <reason> is any reason; a POST step lists its form-encoded body; an event step marks something that happens outside the requests. Key-path notes are A (key_path_spend's) and B to I and unknown, each with sk sha256(\"LUD-25 transcript note <name>\").",
+    "description": "In order, at a SERVICE on mint.example with Mint fees: 1000,0 and no notes yet, which mints the bearer note. Certificates are by the certificates key at t = 1800000000; <mint pr> is the mint invoice, <pr> any BOLT-11 invoice for the note's value or without an amount, <verify> and <verify 2> the unguessable verify URLs of the two melts of <pr>, and <preimage> the preimage of <pr>; <reason> is any reason; a POST step lists its form-encoded body; an event step marks something that happens outside the requests. Key-path notes are A (key_path_spend's) and B to I and unknown, each with sk sha256(\"LUD-25 transcript note <name>\").",
     "steps": [
       {
         "request": "GET https://mint.example/.well-known/lnurlp/mint",
@@ -269,6 +378,62 @@
           "withdrawLink": "https://mint.example/w",
           "commentAllowed": 64,
           "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+        }
+      },
+      {
+        "request": "GET https://mint.example/lnurlp/mint/cb?amount=10001000&comment=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "response": {
+          "pr": "<mint pr>",
+          "routes": []
+        }
+      },
+      {
+        "request": "GET https://mint.example/w?p=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "response": {
+          "tag": "withdrawRequest",
+          "callback": "https://mint.example/w/cb",
+          "defaultDescription": "",
+          "minWithdrawable": 0,
+          "maxWithdrawable": 0,
+          "payLink": "https://mint.example/.well-known/lnurlp/mint",
+          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+        }
+      },
+      {
+        "request": "GET https://mint.example/lnurlp/mint/cb?amount=10001000&comment=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "response": {
+          "pr": "<mint pr>",
+          "routes": []
+        }
+      },
+      {
+        "request": "GET https://mint.example/lnurlp/mint/cb?amount=20001000&comment=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "response": {
+          "status": "ERROR",
+          "reason": "pending"
+        }
+      },
+      {
+        "event": "<mint pr> is paid"
+      },
+      {
+        "request": "GET https://mint.example/w?p=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "response": {
+          "tag": "withdrawRequest",
+          "callback": "https://mint.example/w/cb",
+          "defaultDescription": "",
+          "minWithdrawable": 10000000,
+          "maxWithdrawable": 10000000,
+          "payLink": "https://mint.example/.well-known/lnurlp/mint",
+          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+          "c": "cs100u1jgcktr828wf8y9e7g7q2pm0uwwtyrsu37qqmly6hhe5qh8t3eg64lswgpydavu2vswe70lflhqm0cfcuk8g3lc072qvy7lhh9uxwd6spddyayqqmawudu"
+        }
+      },
+      {
+        "request": "GET https://mint.example/lnurlp/mint/cb?amount=10001000&comment=cp16x9kr958xs7l9lr6glsa4ujjvzusnw6k876tfvg7t83t6eygpxpq6we0xc",
+        "response": {
+          "status": "ERROR",
+          "reason": "already in use"
         }
       },
       {
@@ -294,6 +459,14 @@
       },
       {
         "request": "GET https://mint.example/w/cb?k1=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f&p=cp1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0sxpcl6z",
+        "response": {
+          "status": "ERROR",
+          "reason": "<reason>"
+        }
+      },
+      {
+        "request": "POST https://mint.example/w/cb",
+        "body": "k1=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f&k1=cw1qqqqqq8lllll7qpr4qsxxrwd99nvgvmxjyf9gj9mkfd5laqj5jw8xtdjez4urwzcr0t3phv8qqsuq5yjnd6vrgzf2jmckjmqxh5h5hs83fdq728vjm2500lwnt8gqwkqqqsqqqgzqvzq2ps8pqys5zcvp58q7yq3zgf3g9gkzuvpjxsmrsw3u8c6x6a4c&p=cp1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0sxpcl6z",
         "response": {
           "status": "ERROR",
           "reason": "<reason>"
@@ -425,10 +598,40 @@
         }
       },
       {
-        "event": "the payment settles"
+        "event": "the payment fails"
       },
       {
         "request": "GET <verify>",
+        "response": {
+          "status": "ERROR",
+          "reason": "Not found"
+        }
+      },
+      {
+        "request": "GET https://mint.example/w?p=cp1rj8xfzye0uaeg2c67vh9mzeus93ey4ujgk4qtdryh2pkw7w3z59shmg4ny",
+        "response": {
+          "tag": "withdrawRequest",
+          "callback": "https://mint.example/w/cb",
+          "defaultDescription": "",
+          "minWithdrawable": 10000000,
+          "maxWithdrawable": 10000000,
+          "payLink": "https://mint.example/.well-known/lnurlp/mint",
+          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+          "c": "cs100u1eccz60ln0cmxphq7p7jzu7cj9enrxn6qalsustatrggja3w82ws8ehjnkr2y69tcn23evcn93pcsrpq03tht89ej9n8chqk6k4r0qnqpddyayqq79adug"
+        }
+      },
+      {
+        "request": "GET https://mint.example/w/cb?k1=ck1rj8xfzye0uaeg2c67vh9mzeus93ey4ujgk4qtdryh2pkw7w3z59jetzmzm4469nhghpz8r8ky8grfwmatlp3fja4nmljn3y6l6h5fl3czn0tfz35mlzxy8hu7wcm9r7vcvjrkrwlr4sz8lfyzyndswwmsq0w6z77&pr=<pr>",
+        "response": {
+          "status": "OK",
+          "verify": "<verify 2>"
+        }
+      },
+      {
+        "event": "the payment settles"
+      },
+      {
+        "request": "GET <verify 2>",
         "response": {
           "status": "OK",
           "settled": true,
@@ -440,7 +643,7 @@
         "request": "GET https://mint.example/w/cb?k1=ck1rj8xfzye0uaeg2c67vh9mzeus93ey4ujgk4qtdryh2pkw7w3z59jetzmzm4469nhghpz8r8ky8grfwmatlp3fja4nmljn3y6l6h5fl3czn0tfz35mlzxy8hu7wcm9r7vcvjrkrwlr4sz8lfyzyndswwmsq0w6z77&pr=<pr>",
         "response": {
           "status": "OK",
-          "verify": "<verify>"
+          "verify": "<verify 2>"
         }
       },
       {

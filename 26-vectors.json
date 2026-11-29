@@ -27,28 +27,12 @@
                 "cp1": "cp180k27y277evj8xahl08hsrp7vm3ut23d5k899nxf5lqu5nlmdveq6saf3d"
               },
               {
-                "i": 1,
-                "path": "m/139'/2728808236/3900943163/3604736224/1452184550/0'/0/1",
-                "sk": "38d1f6e40e734c3b5ee378848d2542b2cae8ab0798fe5fc534a899bba63e3f9d",
-                "pk": "0322072b95c07b87e2d88aa6cc8c7ca01a173063b7e63a5a803e275ff71f9371da",
-                "Q": "22072b95c07b87e2d88aa6cc8c7ca01a173063b7e63a5a803e275ff71f9371da",
-                "cp1": "cp1ygrjh9wq0wr79ky25mxgcl9qrgtnqcahuca94qp7ya0lw8unw8dquznaxm"
-              },
-              {
                 "i": 2,
                 "path": "m/139'/2728808236/3900943163/3604736224/1452184550/0'/0/2",
                 "sk": "72cacd0042542e73c8492768ef9457458599c160c8cf70c2fad249bc82f89885",
                 "pk": "027f7c626d8e2ad67ee157aac1e6fcf62191ac36a9340642cfae9e85a6a8ff4156",
                 "Q": "7f7c626d8e2ad67ee157aac1e6fcf62191ac36a9340642cfae9e85a6a8ff4156",
                 "cp1": "cp10a7xymvw9tt8ac2h4tq7dl8kyxg6cd4fxsry9nawn6z6d28lg9tqrurdac"
-              },
-              {
-                "i": 5,
-                "path": "m/139'/2728808236/3900943163/3604736224/1452184550/0'/0/5",
-                "sk": "60ce4d7a4eb8caa8a8620471588960b6c6161a9869bb4014a60f524ea004efb8",
-                "pk": "039e7cfc972990c38720a01bd6c0137d5638cf15af12df59074474f89bb5085b34",
-                "Q": "9e7cfc972990c38720a01bd6c0137d5638cf15af12df59074474f89bb5085b34",
-                "cp1": "cp1ne70e9efjrpcwg9qr0tvqyma2cuv79d0zt04jp6ywnufhdggtv6qx5s85h"
               }
             ]
           },
@@ -63,14 +47,6 @@
                 "pk": "027bf2904a94871bbf1c6fd125e56ae56614d4b5ab412682caa1207f74e8beac71",
                 "Q": "7bf2904a94871bbf1c6fd125e56ae56614d4b5ab412682caa1207f74e8beac71",
                 "cp1": "cp100efqj55sudm78r06yj726h9vc2dfddtgyng9j4pyplhf69743cs0t7jek"
-              },
-              {
-                "i": 1,
-                "path": "m/139'/2728808236/3900943163/3604736224/1452184550/0'/1/1",
-                "sk": "8491ec28563137017c43a76fb4dabb116dd542dee3c0acca3489b351892346f4",
-                "pk": "02262607d38548053436577623e6decf10e2a1baa7e49365ed3cf9bd91ac1cd2c4",
-                "Q": "262607d38548053436577623e6decf10e2a1baa7e49365ed3cf9bd91ac1cd2c4",
-                "cp1": "cp1ycnq05u9fqzngdjhwc37dhk0zr32rw48ujfktmfulx7ertqu6tzqpfmacr"
               }
             ]
           },
@@ -99,14 +75,6 @@
                   "pk": "02d088174773908433d2db732e1a60e456d4aa2c8533b131f0784192905b3adab2",
                   "Q": "d088174773908433d2db732e1a60e456d4aa2c8533b131f0784192905b3adab2",
                   "cp1": "cp16zypw3mnjzzr85kmwvhp5c8y2m225ty9xwcnrurcgxffqke6m2eq9lngdy"
-                },
-                {
-                  "i": 2,
-                  "path": "m/139'/2728808236/3900943163/3604736224/1452184550/0'/2/0'/2",
-                  "sk": "80e246fa89d82c518bbb01ffc65eaec435e1e2e754128290bb7e193cf591dcd1",
-                  "pk": "02e3c2f89e017002daef79cda882d3674baff54681756ff532f16d0c4db0e957b1",
-                  "Q": "e3c2f89e017002daef79cda882d3674baff54681756ff532f16d0c4db0e957b1",
-                  "cp1": "cp1u0p038spwqpd4mmeek5g95m8fwhl235pw4hl2vh3d5xymv8f27cs27w2gh"
                 }
               ]
             },
@@ -217,14 +185,6 @@
                 "pk": "02f94b7c3a63034371f16cf6de1713a4d2799d8d863f05b347ea8a8917d3d72aef",
                 "Q": "f94b7c3a63034371f16cf6de1713a4d2799d8d863f05b347ea8a8917d3d72aef",
                 "cp1": "cp1l99hcwnrqdphrutv7m0pwyay6fuemrvx8uzmx3l232y3057h9thsr4rzlv"
-              },
-              {
-                "i": 2,
-                "path": "m/139'/2886871684/4226627351/2748717696/1002847463/0'/0/2",
-                "sk": "f34603777243398f65e163a1c2d405bc7498768acb6f8d6a3b9291e0dac157d6",
-                "pk": "039b7c37d24baaff90651d5cedb4876cbd73084d7c66421580d25f2f242b229903",
-                "Q": "9b7c37d24baaff90651d5cedb4876cbd73084d7c66421580d25f2f242b229903",
-                "cp1": "cp1nd7r05jt4tleqegatnkmfpmvh4essntuvepptqxjtuhjg2eznyps8shj0z"
               }
             ]
           },
@@ -378,5 +338,170 @@
       "sig": "3ab691eb63e8fd13b3806d283a0844f05c7b716b6dc7e3b4946eb361fb9483f065aea157241741f1b3d2847fa55eeba9919ce88684bd6b2f607d019cd09944e7",
       "error": true
     }
+  },
+  "transcripts": {
+    "description": "In order, at a SERVICE on cash.example.com with the LUD-25 certificates key and Mint fees: 1000,0,21000, where LUD-25's bearer note holds 5000000 msat: alice registers derivation[1]'s account 0 share 0 with registration's proofs, receives a payment and an internal transfer at share notes 0 and 1, moves to share 1 and unregisters. Certificates are at t = 1800000000; <fee pr> is the address-fee invoice and <pay pr> the invoice for a payment to alice; a POST, PUT or DELETE step lists its form-encoded body; an event step marks something that happens outside the requests.",
+    "steps": [
+      {
+        "request": "GET https://cash.example.com/.well-known/lnurlp/mint",
+        "response": {
+          "tag": "payRequest",
+          "callback": "https://cash.example.com/lnurlp/mint/cb",
+          "minSendable": 2000,
+          "maxSendable": 100000000000,
+          "metadata": "[[\"text/plain\",\"Mint fees: 1000,0,21000\"]]",
+          "withdrawLink": "https://cash.example.com/w",
+          "commentAllowed": 64,
+          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+        }
+      },
+      {
+        "request": "GET https://cash.example.com/.well-known/lnurlp/mint?cx1=cx18aghckkhav720au2580rzzp22htwhk93lk2nasejseld6xnlswfs87hlh8emj9p4mg3mkrqyqhlufhj2lk0pjnfufwd89xz3cz9lt0csjgye9y",
+        "response": {
+          "status": "ERROR",
+          "reason": "unknown cx1"
+        }
+      },
+      {
+        "request": "POST https://cash.example.com/.well-known/lnurlp/alice",
+        "body": "cx1=cx18aghckkhav720au2580rzzp22htwhk93lk2nasejseld6xnlswfs87hlh8emj9p4mg3mkrqyqhlufhj2lk0pjnfufwd89xz3cz9lt0csjgye9y&sig=b0c69254cc572c06258070197da2116a1bf6819e54291c9665d70363186fa520456e9f1e87cbc7fec20643eda201f833edefe35354c0dcf6dba1b614fa3d53f8",
+        "response": {
+          "status": "OK",
+          "pr": "<fee pr>"
+        }
+      },
+      {
+        "request": "GET https://cash.example.com/.well-known/lnurlp/alice",
+        "response": {
+          "status": "ERROR",
+          "reason": "unknown user"
+        }
+      },
+      {
+        "request": "POST https://cash.example.com/.well-known/lnurlp/alice",
+        "body": "cx1=cx18aghckkhav720au2580rzzp22htwhk93lk2nasejseld6xnlswfs87hlh8emj9p4mg3mkrqyqhlufhj2lk0pjnfufwd89xz3cz9lt0csjgye9y&sig=b0c69254cc572c06258070197da2116a1bf6819e54291c9665d70363186fa520456e9f1e87cbc7fec20643eda201f833edefe35354c0dcf6dba1b614fa3d53f8",
+        "response": {
+          "status": "OK",
+          "pr": "<fee pr>"
+        }
+      },
+      {
+        "request": "GET https://cash.example.com/.well-known/lnurlp/mint?cx1=cx18aghckkhav720au2580rzzp22htwhk93lk2nasejseld6xnlswfs87hlh8emj9p4mg3mkrqyqhlufhj2lk0pjnfufwd89xz3cz9lt0csjgye9y",
+        "response": {
+          "status": "OK",
+          "username": "alice"
+        }
+      },
+      {
+        "request": "POST https://cash.example.com/.well-known/lnurlp/alice",
+        "body": "cx1=cx17m2q3d66ulmu5fctjcmj9ujrewzycvxje867mp3ljvdtm9ayy6lqy7wrfw8aelrlw3xl2z9s4neaazmwp676fsrt38j2h6pk0gekennv3tgm8h&sig=d6f87ce2969d0b5f1948fa28f1314e72b453d3c21b9a2c3e6c25dfa8ef05c0058288c5f7c106d6665819ffec76a06cb0434446c79fff8b9bb4fa6a69cc3b26e8",
+        "response": {
+          "status": "ERROR",
+          "reason": "already registered"
+        }
+      },
+      {
+        "event": "<fee pr> is paid"
+      },
+      {
+        "request": "GET https://cash.example.com/.well-known/lnurlp/alice",
+        "response": {
+          "tag": "payRequest",
+          "callback": "https://cash.example.com/lnurlp/alice/cb",
+          "minSendable": 2000,
+          "maxSendable": 100000000000,
+          "metadata": "[[\"text/plain\",\"Mint fees: 1000,0,21000\"],[\"text/identifier\",\"alice@cash.example.com\"]]",
+          "withdrawLink": "https://cash.example.com/w",
+          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+        }
+      },
+      {
+        "request": "GET https://cash.example.com/lnurlp/alice/cb?amount=10001000",
+        "response": {
+          "pr": "<pay pr>",
+          "routes": []
+        }
+      },
+      {
+        "event": "<pay pr> is paid"
+      },
+      {
+        "request": "GET https://cash.example.com/w?p=cp1gwq6nrqye9rn5aj8lswklszmanqcwrx9qv7plc85zuct28jh9jyq3dqnl8",
+        "response": {
+          "tag": "withdrawRequest",
+          "callback": "https://cash.example.com/w/cb",
+          "defaultDescription": "",
+          "minWithdrawable": 10000000,
+          "maxWithdrawable": 10000000,
+          "payLink": "https://cash.example.com/.well-known/lnurlp/mint",
+          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+          "c": "cs100u1z5k3pp8utwlmy2hqc2ugahe9uxgzupama6a08lwm3kxxegu5xxtn62edg7eujw9xs9p8ad6gpjvrw3lqp52whfhzgx6yr6emr0lyhtqqddyayqqjnrahg"
+        }
+      },
+      {
+        "request": "POST https://cash.example.com/lnurlp/alice/cb",
+        "body": "amount=5000000&k1=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "response": {
+          "status": "OK"
+        }
+      },
+      {
+        "request": "GET https://cash.example.com/w?p=cp1t2guhusf87ujjh5mpqnvsqweqd7u64x8ur0hazmut46r40n6duzqvdtc2c",
+        "response": {
+          "tag": "withdrawRequest",
+          "callback": "https://cash.example.com/w/cb",
+          "defaultDescription": "",
+          "minWithdrawable": 5000000,
+          "maxWithdrawable": 5000000,
+          "payLink": "https://cash.example.com/.well-known/lnurlp/mint",
+          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+          "c": "cs50u1674xwqej2wu5r767n3cu3gklqvvyeyza34yfr0hkv3jgr6lvg3ck95mkw8xf4wqktpxwcmjfv5amcy0slvp5tt8uhzvgycmq8p0nspsqddyayqq6cv97j"
+        }
+      },
+      {
+        "request": "PUT https://cash.example.com/.well-known/lnurlp/alice",
+        "body": "cx1=cx17m2q3d66ulmu5fctjcmj9ujrewzycvxje867mp3ljvdtm9ayy6lqy7wrfw8aelrlw3xl2z9s4neaazmwp676fsrt38j2h6pk0gekennv3tgm8h&sig=7e29a2399100558fdcb370c8ccd9cb0a39bf090d3fcb8b0f4e8b59f7a7d3ac069dadee508c6e04fe4b29dc07527fd18cfadf94588739f1014c73a59fb194a13f&newsig=d6f87ce2969d0b5f1948fa28f1314e72b453d3c21b9a2c3e6c25dfa8ef05c0058288c5f7c106d6665819ffec76a06cb0434446c79fff8b9bb4fa6a69cc3b26e8",
+        "response": {
+          "status": "OK"
+        }
+      },
+      {
+        "request": "PUT https://cash.example.com/.well-known/lnurlp/alice",
+        "body": "cx1=cx17m2q3d66ulmu5fctjcmj9ujrewzycvxje867mp3ljvdtm9ayy6lqy7wrfw8aelrlw3xl2z9s4neaazmwp676fsrt38j2h6pk0gekennv3tgm8h&sig=7e29a2399100558fdcb370c8ccd9cb0a39bf090d3fcb8b0f4e8b59f7a7d3ac069dadee508c6e04fe4b29dc07527fd18cfadf94588739f1014c73a59fb194a13f&newsig=d6f87ce2969d0b5f1948fa28f1314e72b453d3c21b9a2c3e6c25dfa8ef05c0058288c5f7c106d6665819ffec76a06cb0434446c79fff8b9bb4fa6a69cc3b26e8",
+        "response": {
+          "status": "OK"
+        }
+      },
+      {
+        "request": "GET https://cash.example.com/.well-known/lnurlp/mint?cx1=cx18aghckkhav720au2580rzzp22htwhk93lk2nasejseld6xnlswfs87hlh8emj9p4mg3mkrqyqhlufhj2lk0pjnfufwd89xz3cz9lt0csjgye9y",
+        "response": {
+          "status": "ERROR",
+          "reason": "cx1 already used"
+        }
+      },
+      {
+        "request": "DELETE https://cash.example.com/.well-known/lnurlp/alice",
+        "body": "sig=dab3f03f4558881869e4026e12882b90baebb4070567730fc2b40cdd7418b0c4d94cf55f0a142c95ca70b5c37b8968cfb1862ce2e5b98aa072c7d1dcc771c791",
+        "response": {
+          "status": "OK"
+        }
+      },
+      {
+        "request": "DELETE https://cash.example.com/.well-known/lnurlp/alice",
+        "body": "sig=dab3f03f4558881869e4026e12882b90baebb4070567730fc2b40cdd7418b0c4d94cf55f0a142c95ca70b5c37b8968cfb1862ce2e5b98aa072c7d1dcc771c791",
+        "response": {
+          "status": "ERROR",
+          "reason": "unknown user"
+        }
+      },
+      {
+        "request": "POST https://cash.example.com/.well-known/lnurlp/alice",
+        "body": "cx1=cx18aghckkhav720au2580rzzp22htwhk93lk2nasejseld6xnlswfs87hlh8emj9p4mg3mkrqyqhlufhj2lk0pjnfufwd89xz3cz9lt0csjgye9y&sig=b0c69254cc572c06258070197da2116a1bf6819e54291c9665d70363186fa520456e9f1e87cbc7fec20643eda201f833edefe35354c0dcf6dba1b614fa3d53f8",
+        "response": {
+          "status": "ERROR",
+          "reason": "cx1 already used"
+        }
+      }
+    ]
   }
 }
