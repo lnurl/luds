@@ -325,51 +325,57 @@
     "ck1": "ck180k27y277evj8xahl08hsrp7vm3ut23d5k899nxf5lqu5nlmdvevm3wl6l3t0f9peyuqkf942h0z40h72d7nj492pdg6a08d6fe0gv8ahjaw8ly05khj3k5phjgl3fzf3pq2dch6qvf9f9h990auf3wesulmkpgq"
   },
   "registration": {
-    "description": "Proofs for username alice at derivation[1]'s domain, in order: register against account 0 share 0's cx1, update to share 1's cx1 (sig by the key on file, newsig by the new cx1's key over the register message), then unregister with share 1's key, now on file. Signed BIP-340 with an all-zero aux_rand by each share's own key p, verified against x(P) of its cx1. The two refused registers are unrelated to those and to each other: both are sent to derivation[0]'s domain, each against a cx1 registered nowhere, account 0's share 0 and share 1 (error true: any reason). refused_username names eve+label with a proof that verifies: the SERVICE refuses it, without stripping the +label, since a username is a-z0-9-_. only. refused_sig names eve with a sig by the cx1's own key over signed_message, the register message for derivation[1]'s domain: it does not verify against message, the one this SERVICE builds from its own domain.",
+    "description": "Proofs for username alice at derivation[1]'s domain, in order: register against account 0 share 0's cx1, update to share 1's cx1 (sig by the key on file, newsig by the new cx1's key over the register message), then unregister with share 1's key, now on file. Each digest is BIP-340's tagged_hash(tag, message), signed BIP-340 with an all-zero aux_rand by the share's own key p and verified against x(P) of the signing share's cx1. The two refused registers are unrelated to those and to each other: both are sent to derivation[0]'s domain, each against a cx1 registered nowhere, account 0's share 0 and share 1 (error true: any reason). refused_username names eve+label with a proof that verifies: the SERVICE refuses it, without stripping the +label, since a username is a-z0-9-_. only. refused_sig names eve with a sig by the cx1's own key over signed_message, the register message for derivation[1]'s domain: it does not verify against message, the one this SERVICE builds from its own domain.",
     "username": "alice",
     "domain": "cash.example.com",
     "cx1": "cx18aghckkhav720au2580rzzp22htwhk93lk2nasejseld6xnlswfs87hlh8emj9p4mg3mkrqyqhlufhj2lk0pjnfufwd89xz3cz9lt0csjgye9y",
     "new_cx1": "cx17m2q3d66ulmu5fctjcmj9ujrewzycvxje867mp3ljvdtm9ayy6lqy7wrfw8aelrlw3xl2z9s4neaazmwp676fsrt38j2h6pk0gekennv3tgm8h",
     "register": {
-      "message": "LNURLcash:register:cash.example.com:alice:cx18aghckkhav720au2580rzzp22htwhk93lk2nasejseld6xnlswfs87hlh8emj9p4mg3mkrqyqhlufhj2lk0pjnfufwd89xz3cz9lt0csjgye9y",
-      "digest": "15b7b98524ac877ba3497a7c32c17ba5a53ee61026f17f657b3f6b3330e23380",
-      "sig": "3bd061a68b6bb2bed653bacb6bc66d78a3b9451889af6daf964be6848874f3b7b7fade07399ad818f6b5869585b9148620479b192d7f6b3c111d2d69a1ac7562"
+      "tag": "LNURLcash/register",
+      "message": "cash.example.com:alice:cx18aghckkhav720au2580rzzp22htwhk93lk2nasejseld6xnlswfs87hlh8emj9p4mg3mkrqyqhlufhj2lk0pjnfufwd89xz3cz9lt0csjgye9y",
+      "digest": "2c91e2c51a02ae767e2b5b850054d01f646fb16f7f8f8d9bbd9610aab7525ac2",
+      "sig": "b0c69254cc572c06258070197da2116a1bf6819e54291c9665d70363186fa520456e9f1e87cbc7fec20643eda201f833edefe35354c0dcf6dba1b614fa3d53f8"
     },
     "update": {
       "sig": {
-        "message": "LNURLcash:update:cash.example.com:alice:cx17m2q3d66ulmu5fctjcmj9ujrewzycvxje867mp3ljvdtm9ayy6lqy7wrfw8aelrlw3xl2z9s4neaazmwp676fsrt38j2h6pk0gekennv3tgm8h",
-        "digest": "dcfde04912ad46c3a73e3b65b6f0c2c6833241029c42f715c34ab5eb5b8d662c",
-        "sig": "76fe3e93bae7e28290613fe1c068527850fedf0e482917e87e12f84035fe3b5aacbeee3d34b79306c2c7bdb7899da3c472b6fe9050d204b46433b17325aa062f"
+        "tag": "LNURLcash/update",
+        "message": "cash.example.com:alice:cx17m2q3d66ulmu5fctjcmj9ujrewzycvxje867mp3ljvdtm9ayy6lqy7wrfw8aelrlw3xl2z9s4neaazmwp676fsrt38j2h6pk0gekennv3tgm8h",
+        "digest": "ed853898bb6f1338d880ef67efac347b307299009822b5fc9da11b2b8f56f76e",
+        "sig": "7e29a2399100558fdcb370c8ccd9cb0a39bf090d3fcb8b0f4e8b59f7a7d3ac069dadee508c6e04fe4b29dc07527fd18cfadf94588739f1014c73a59fb194a13f"
       },
       "newsig": {
-        "message": "LNURLcash:register:cash.example.com:alice:cx17m2q3d66ulmu5fctjcmj9ujrewzycvxje867mp3ljvdtm9ayy6lqy7wrfw8aelrlw3xl2z9s4neaazmwp676fsrt38j2h6pk0gekennv3tgm8h",
-        "digest": "7ab2b13cf3ef6b6613b6068e83d3dc742431f7817c9efafa205ce70ebecc2e7f",
-        "sig": "55e7c116a6bb1ab6c7049698ea9dd261242436b4617215a203ed539bcbdb4140a5881a819773b226dc24f30c689a3c4b491689563b11c2f3cc2ca37bbd5e0d32"
+        "tag": "LNURLcash/register",
+        "message": "cash.example.com:alice:cx17m2q3d66ulmu5fctjcmj9ujrewzycvxje867mp3ljvdtm9ayy6lqy7wrfw8aelrlw3xl2z9s4neaazmwp676fsrt38j2h6pk0gekennv3tgm8h",
+        "digest": "8a2976518753d2e9b66443cb049f780cbde32a9f65dcd391e016caa8701b2112",
+        "sig": "d6f87ce2969d0b5f1948fa28f1314e72b453d3c21b9a2c3e6c25dfa8ef05c0058288c5f7c106d6665819ffec76a06cb0434446c79fff8b9bb4fa6a69cc3b26e8"
       }
     },
     "unregister": {
-      "message": "LNURLcash:unregister:cash.example.com:alice",
-      "digest": "dc12e80f7d0486fab791c743688e54bcc759111722d80dfa5fa70586a7d9d9d9",
-      "sig": "99211b14bc49b0c188f5be8743db4a7885de83755fa88804ff39c9ffeabe48a6ce61b677d6c7faa9794e90302f888afd2c74dbc33d08e41c905d4276b4e4f831"
+      "tag": "LNURLcash/unregister",
+      "message": "cash.example.com:alice",
+      "digest": "e53f6331d1214a0192db3eb5b57cf3b4adc3802d40841719926498ff15d66486",
+      "sig": "dab3f03f4558881869e4026e12882b90baebb4070567730fc2b40cdd7418b0c4d94cf55f0a142c95ca70b5c37b8968cfb1862ce2e5b98aa072c7d1dcc771c791"
     },
     "refused_username": {
+      "tag": "LNURLcash/register",
       "username": "eve+label",
       "domain": "mint.example",
       "cx1": "cx1w7dtlat4n5zkk3m4ms8wfgmn3j6dymx0rz653v0dqvtm4k0xr5dsxhss8rzzk93hlw85v4j0ahguwchu3zm70nr4g6hxd50m4dlyftle95ayjt",
-      "message": "LNURLcash:register:mint.example:eve+label:cx1w7dtlat4n5zkk3m4ms8wfgmn3j6dymx0rz653v0dqvtm4k0xr5dsxhss8rzzk93hlw85v4j0ahguwchu3zm70nr4g6hxd50m4dlyftle95ayjt",
-      "digest": "bc2c1f17d6cc83877a3c9ca3711690e2669b8210737242d0785c7aa90ac99542",
-      "sig": "87f0225a4e4661b9e555f9f7d04fd5ce959be0e86cc04f1d9a7460a7a91213f15bc78d4d7f3a7401fb631556211896e7798de85d27b2282706e62a691240e8bb",
+      "message": "mint.example:eve+label:cx1w7dtlat4n5zkk3m4ms8wfgmn3j6dymx0rz653v0dqvtm4k0xr5dsxhss8rzzk93hlw85v4j0ahguwchu3zm70nr4g6hxd50m4dlyftle95ayjt",
+      "digest": "566617620f0021fb12537ece0a352f878bcf117618e17da4527c6b333eeecc5a",
+      "sig": "0dc71823f3ce2b0858b7d0bb4f0b6424f07779b903aaad0fc502f34d8fba2aa82e571e634b899d552cf804c1e37f07afab287868246173f5958ad0936b06a853",
       "error": true
     },
     "refused_sig": {
+      "tag": "LNURLcash/register",
       "username": "eve",
       "domain": "mint.example",
       "cx1": "cx1fegssmsj89xv8p5j5ex72let40hsrjkevyedeqjkpa60zsyre7pqywdnna7l0es342kp82vljmggcqkpfvn7haj8g8vghh0c6xxm0aa55y0rvh",
-      "message": "LNURLcash:register:mint.example:eve:cx1fegssmsj89xv8p5j5ex72let40hsrjkevyedeqjkpa60zsyre7pqywdnna7l0es342kp82vljmggcqkpfvn7haj8g8vghh0c6xxm0aa55y0rvh",
-      "digest": "6b8313855be8bee91b820e247bd3158468e94868adeeac0f1b3a63bcdfaff6fd",
-      "signed_message": "LNURLcash:register:cash.example.com:eve:cx1fegssmsj89xv8p5j5ex72let40hsrjkevyedeqjkpa60zsyre7pqywdnna7l0es342kp82vljmggcqkpfvn7haj8g8vghh0c6xxm0aa55y0rvh",
-      "signed_digest": "c1e30799d2357e943bc4dcc600f82e40e7ad973f9b0cede6da1ea1f1ee983228",
-      "sig": "34b599c6a7f2a2cc5744577acbfa5e3387088625a8015b4c3f19a8bb1eb85173a0a4b1b8e613a743344e5e934f4a8b1fdc763f6d803e6fd0e59fca1da938eff0",
+      "message": "mint.example:eve:cx1fegssmsj89xv8p5j5ex72let40hsrjkevyedeqjkpa60zsyre7pqywdnna7l0es342kp82vljmggcqkpfvn7haj8g8vghh0c6xxm0aa55y0rvh",
+      "digest": "ecfe35e8a8ff684566dd7ee0f7dbe53ccbd0613c7b2ff4b2f49daca899656fa9",
+      "signed_message": "cash.example.com:eve:cx1fegssmsj89xv8p5j5ex72let40hsrjkevyedeqjkpa60zsyre7pqywdnna7l0es342kp82vljmggcqkpfvn7haj8g8vghh0c6xxm0aa55y0rvh",
+      "signed_digest": "5ec13dc863b58c83a435a30cf5ed153a7f55b0e3a485b9e6a9b009c2a4a821d0",
+      "sig": "3ab691eb63e8fd13b3806d283a0844f05c7b716b6dc7e3b4946eb361fb9483f065aea157241741f1b3d2847fa55eeba9919ce88684bd6b2f607d019cd09944e7",
       "error": true
     }
   }
