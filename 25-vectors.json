@@ -604,7 +604,7 @@
         "request": "GET <verify>",
         "response": {
           "status": "ERROR",
-          "reason": "Not found"
+          "reason": "<reason>"
         }
       },
       {
