@@ -222,14 +222,11 @@
     }
   },
   "fees": {
-    "description": "Mint fees parsing (null: the fee is unknown), the credit at minting (error: the invoice request is refused), and a swap's outputs (error true: any reason).",
+    "description": "Mint fees parsing (null: the fee is unknown, a token is missing or does not parse), the credit at minting (error: the invoice request is refused), and a swap's outputs, which keep the value (error true: any reason).",
     "parse": [
       {
         "text_plain": "a mint",
-        "expect": {
-          "base_fee_msat": 0,
-          "fee_ppm": 0
-        }
+        "expect": null
       },
       {
         "text_plain": "a mint. Mint fees: 1000,2000 and more",
@@ -294,19 +291,17 @@
         "amounts_msat": [
           4000000
         ],
-        "base_fee_msat": 1000,
         "values_out_msat": [
           4000000,
-          5999000
+          6000000
         ]
       },
       {
         "values_in_msat": [
           4000000,
-          5999000
+          6000000
         ],
         "amounts_msat": [],
-        "base_fee_msat": 1000,
         "values_out_msat": [
           10000000
         ]
@@ -314,32 +309,30 @@
       {
         "values_in_msat": [
           4000000,
-          5999000
+          6000000
         ],
         "amounts_msat": [
           3000000,
           2000000
         ],
-        "base_fee_msat": 1000,
         "values_out_msat": [
           3000000,
           2000000,
-          4998000
+          5000000
         ]
       },
       {
         "values_in_msat": [
           3000000,
           2000000,
-          4998000
+          5000000
         ],
         "amounts_msat": [
           6000000
         ],
-        "base_fee_msat": 1000,
         "values_out_msat": [
           6000000,
-          3999000
+          4000000
         ]
       },
       {
@@ -349,7 +342,6 @@
         "amounts_msat": [
           4000500
         ],
-        "base_fee_msat": 1000,
         "error": true
       },
       {
@@ -357,9 +349,8 @@
           10000000
         ],
         "amounts_msat": [
-          9999000
+          10000000
         ],
-        "base_fee_msat": 1000,
         "error": "insufficient value"
       }
     ]
@@ -494,7 +485,7 @@
       },
       {
         "request": "POST https://mint.example/w/cb",
-        "body": "k1=ck1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0lcdy378rtefeae4mt8r7xk75z4mc0r7n8yykwkltlvndug8ytlem7pkmqwa3yhughhtdktmlqg30rs2kf7nx4stm6tnpkd3awk3vq6smm20wz&p=cp1tnjczm80mm4kmwjkhfdn9m2wevx828wqz87zv2zqzswayhmnczzqqw55gm&amount=4000000&p=cp1qzzqnrusuc52fxrepgd2kjqadsdj56lf4jfwuppsn93rvprrqvhqplgfz3&amount=5999000",
+        "body": "k1=ck1dy9vxwyjce922wr5kqrx4vfn9u80gh9hcrsp06hqs2y3daf24x0lcdy378rtefeae4mt8r7xk75z4mc0r7n8yykwkltlvndug8ytlem7pkmqwa3yhughhtdktmlqg30rs2kf7nx4stm6tnpkd3awk3vq6smm20wz&p=cp1tnjczm80mm4kmwjkhfdn9m2wevx828wqz87zv2zqzswayhmnczzqqw55gm&amount=4000000&p=cp1qzzqnrusuc52fxrepgd2kjqadsdj56lf4jfwuppsn93rvprrqvhqplgfz3&amount=6000000",
         "response": {
           "status": "ERROR",
           "reason": "<reason>"
@@ -507,7 +498,7 @@
           "status": "OK",
           "c": [
             "cs40u1qj42vlx485a9mrtafpf2e4fzc5ny4ng806vmqnv0sj8yktukp3shcyqw79u77ezj0wv4z0xp6u95586t7y04hvaul0awmtn6c2kk6fgpddyayqquyq8ev",
-            "cs59990n14dhjhl4tz9yeg6qlqustzzvulg25hwnz7q82525kzwf55q8wjr295enchcty379jf3t8mxnxs4rsct9rzhn2q5ytc3khmrvgtvtmkdgpddyayqq0a0cnw"
+            "cs60u163uley27faz0pv9knfjhxfjt9znxus0kqhksc9tu2hq7fmsjr9jra0gel3wyu2dj8pv5eszssk4l27dtuv7uf8u9nellyelkg89ggkgqddyayqqw0vgef"
           ]
         }
       },
@@ -519,7 +510,7 @@
           "c": [
             "cs30u1dcaxy6j53hle8ze3nnyt424lkev3a4dnz99yjhv2mfps6kakg9yh03z9san3rhlg4yk94u85svnw54e3khc8hjugjvstajjrnph0h8cqddyayqqkqq960",
             "cs20u1smrmv8jvfw6ry6exscy8mx4lrkrlj4cyqmtcz0d8kgu7cmds5d98lq0xeeu8nuf0mrvynm2p9drdwlemendvzc8qwkt0xllaen8jjfsqddyayqqf73868",
-            "cs49980n1xddwlfrlr96n4ejmyqqjwm9258pl9nt6n356lkpenyym9wydm0czyc5ufqt4wztce4mr4hf2ymf54p7kzg84p0f466cwyplzufgfxfgpddyayqqlclekq"
+            "cs50u1sf6fu256nhmexgy6eh6q53d2sfk7445vt0unr6f8rnf9ayxwnlsjxd870ey6wrapf5w43an4urm4uy0pj7534el4qm9vxu8n9djkj0sqddyayqqa596jq"
           ]
         }
       },
@@ -538,7 +529,7 @@
           "status": "OK",
           "c": [
             "cs60u1mqlp7dk4vszmp02057vewn0gkp4zre38864w3jd3yt4pms9meuhq58qhmnhwvvkr2fkmlsp9flutq8ezvnh03ymv4ngfskk3cp2px8spddyayqq74wppq",
-            "cs39990n1yduym7a7hla5a6he4snvez4r9nmh6nhgurmg20pquysjwsqwf4zrmpr450cfqk2ths0vqek5z0pu2tf74505epn7vdwmda6pspl60jcqddyayqqe8z3ht"
+            "cs40u1uxquh6zsttcktm6kc0ww6ktzx9v6xxeax5hyv0csslwkpf5tjgg8nme7982l6lw26zugzzgcvsczrnp5cmrvnnggzur7le3xz633cnqpddyayqqhhvruk"
           ]
         }
       },
