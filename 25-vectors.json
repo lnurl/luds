@@ -222,64 +222,36 @@
     }
   },
   "fees": {
-    "description": "Mint fees parsing (null: the fee is unknown, a token is missing or does not parse), the credit at minting (error: the invoice request is refused), and a swap's outputs, which keep the value (error true: any reason).",
-    "parse": [
-      {
-        "text_plain": "a mint",
-        "expect": null
-      },
-      {
-        "text_plain": "a mint. Mint fees: 1000,2000 and more",
-        "expect": {
-          "base_fee_msat": 1000,
-          "fee_ppm": 2000
-        }
-      },
-      {
-        "text_plain": "Mint fees: 1000,10,21000",
-        "expect": {
-          "base_fee_msat": 1000,
-          "fee_ppm": 10
-        }
-      },
-      {
-        "text_plain": "Mint fees: 1000 , 2000",
-        "expect": null
-      },
-      {
-        "text_plain": "Mint fees: 1k,2000",
-        "expect": null
-      }
-    ],
+    "description": "The credit that fees describe at minting (error: the invoice request is refused; SERVICE's quoted credit may be higher), and a swap's outputs, which keep the value (error true: any reason).",
     "mint": [
       {
         "amount_msat": 100500,
-        "base_fee_msat": 0,
-        "fee_ppm": 0,
+        "base_msat": 0,
+        "ppm": 0,
         "credited_msat": 100000
       },
       {
         "amount_msat": 100000,
-        "base_fee_msat": 1000,
-        "fee_ppm": 2000,
+        "base_msat": 1000,
+        "ppm": 2000,
         "credited_msat": 98000
       },
       {
         "amount_msat": 21000999,
-        "base_fee_msat": 1000,
-        "fee_ppm": 10,
+        "base_msat": 1000,
+        "ppm": 10,
         "credited_msat": 20999000
       },
       {
         "amount_msat": 2100000000000000,
-        "base_fee_msat": 0,
-        "fee_ppm": 999999,
+        "base_msat": 0,
+        "ppm": 999999,
         "credited_msat": 2100000000
       },
       {
         "amount_msat": 1999,
-        "base_fee_msat": 1000,
-        "fee_ppm": 0,
+        "base_msat": 1000,
+        "ppm": 0,
         "error": "insufficient value"
       }
     ],
@@ -356,7 +328,7 @@
     ]
   },
   "transcripts": {
-    "description": "In order, at a SERVICE on mint.example with Mint fees: 1000,0 and no notes yet, which mints the bearer note. Certificates are by the certificates key at t = 1800000000; <mint pr> is the mint invoice, <pr> any BOLT-11 invoice for the note's value or without an amount, <verify> and <verify 2> the unguessable verify URLs of the two melts of <pr>, and <preimage> the preimage of <pr>; <reason> is any reason; a POST step lists its form-encoded body; an event step marks something that happens outside the requests. Key-path notes are A (key_path_spend's) and B to I and unknown, each with sk sha256(\"LUD-25 transcript note <name>\").",
+    "description": "In order, at a SERVICE on mint.example with fees {\"base_msat\": 1000, \"ppm\": 0} and no notes yet, which mints the bearer note. Certificates are by the certificates key at t = 1800000000; <mint pr> is the mint invoice, <pr> any BOLT-11 invoice for the note's value or without an amount, <verify> and <verify 2> the unguessable verify URLs of the two melts of <pr>, and <preimage> the preimage of <pr>; <reason> is any reason; a POST step lists its form-encoded body; an event step marks something that happens outside the requests. Key-path notes are A (key_path_spend's) and B to I and unknown, each with sk sha256(\"LUD-25 transcript note <name>\").",
     "steps": [
       {
         "request": "GET https://mint.example/.well-known/lnurlp/mint",
@@ -365,17 +337,26 @@
           "callback": "https://mint.example/lnurlp/mint/cb",
           "minSendable": 2000,
           "maxSendable": 100000000000,
-          "metadata": "[[\"text/plain\",\"Mint fees: 1000,0\"]]",
-          "withdrawLink": "https://mint.example/w",
+          "metadata": "[[\"text/plain\",\"Mint a note at mint.example\"]]",
           "commentAllowed": 64,
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+          "lnurlcash": {
+            "withdrawLink": "https://mint.example/w",
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            }
+          }
         }
       },
       {
         "request": "GET https://mint.example/lnurlp/mint/cb?amount=10001000&comment=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
         "response": {
           "pr": "<mint pr>",
-          "routes": []
+          "routes": [],
+          "lnurlcash": {
+            "credit": 10000000
+          }
         }
       },
       {
@@ -387,14 +368,19 @@
           "minWithdrawable": 0,
           "maxWithdrawable": 0,
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+          "lnurlcash": {
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+          }
         }
       },
       {
         "request": "GET https://mint.example/lnurlp/mint/cb?amount=10001000&comment=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
         "response": {
           "pr": "<mint pr>",
-          "routes": []
+          "routes": [],
+          "lnurlcash": {
+            "credit": 10000000
+          }
         }
       },
       {
@@ -416,8 +402,10 @@
           "minWithdrawable": 10000000,
           "maxWithdrawable": 10000000,
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
-          "c": "cs100u1jgcktr828wf8y9e7g7q2pm0uwwtyrsu37qqmly6hhe5qh8t3eg64lswgpydavu2vswe70lflhqm0cfcuk8g3lc072qvy7lhh9uxwd6spddyayqqmawudu"
+          "lnurlcash": {
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "c": "cs100u1jgcktr828wf8y9e7g7q2pm0uwwtyrsu37qqmly6hhe5qh8t3eg64lswgpydavu2vswe70lflhqm0cfcuk8g3lc072qvy7lhh9uxwd6spddyayqqmawudu"
+          }
         }
       },
       {
@@ -437,8 +425,10 @@
           "minWithdrawable": 10000000,
           "maxWithdrawable": 10000000,
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
-          "c": "cs100u1jgcktr828wf8y9e7g7q2pm0uwwtyrsu37qqmly6hhe5qh8t3eg64lswgpydavu2vswe70lflhqm0cfcuk8g3lc072qvy7lhh9uxwd6spddyayqqmawudu"
+          "lnurlcash": {
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "c": "cs100u1jgcktr828wf8y9e7g7q2pm0uwwtyrsu37qqmly6hhe5qh8t3eg64lswgpydavu2vswe70lflhqm0cfcuk8g3lc072qvy7lhh9uxwd6spddyayqqmawudu"
+          }
         }
       },
       {
@@ -568,7 +558,9 @@
           "minWithdrawable": 0,
           "maxWithdrawable": 0,
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+          "lnurlcash": {
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+          }
         }
       },
       {
@@ -607,8 +599,10 @@
           "minWithdrawable": 10000000,
           "maxWithdrawable": 10000000,
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
-          "c": "cs100u1eccz60ln0cmxphq7p7jzu7cj9enrxn6qalsustatrggja3w82ws8ehjnkr2y69tcn23evcn93pcsrpq03tht89ej9n8chqk6k4r0qnqpddyayqq79adug"
+          "lnurlcash": {
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "c": "cs100u1eccz60ln0cmxphq7p7jzu7cj9enrxn6qalsustatrggja3w82ws8ehjnkr2y69tcn23evcn93pcsrpq03tht89ej9n8chqk6k4r0qnqpddyayqq79adug"
+          }
         }
       },
       {
@@ -647,7 +641,9 @@
           "minWithdrawable": 0,
           "maxWithdrawable": 0,
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+          "lnurlcash": {
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+          }
         }
       },
       {

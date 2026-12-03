@@ -340,7 +340,7 @@
     }
   },
   "transcripts": {
-    "description": "In order, at a SERVICE on cash.example.com with the LUD-25 certificates key and Mint fees: 1000,0,21000, where LUD-25's bearer note holds 5000000 msat: alice registers derivation[1]'s account 0 share 0 with registration's proofs, receives a payment and an internal transfer at share notes 0 and 1, moves to share 1 and unregisters. Certificates are at t = 1800000000; <fee pr> is the address-fee invoice and <pay pr> the invoice for a payment to alice; a POST, PUT or DELETE step lists its form-encoded body; an event step marks something that happens outside the requests.",
+    "description": "In order, at a SERVICE on cash.example.com with the LUD-25 certificates key and fees {\"base_msat\": 1000, \"ppm\": 0} and an address fee of 21000 msat, where LUD-25's bearer note holds 5000000 msat: alice registers derivation[1]'s account 0 share 0 with registration's proofs, receives a payment and an internal transfer at share notes 0 and 1, moves to share 1 and unregisters. Certificates are at t = 1800000000; <fee pr> is the address-fee invoice and <pay pr> the invoice for a payment to alice; a POST, PUT or DELETE step lists its form-encoded body; an event step marks something that happens outside the requests.",
     "steps": [
       {
         "request": "GET https://cash.example.com/.well-known/lnurlp/mint",
@@ -349,10 +349,16 @@
           "callback": "https://cash.example.com/lnurlp/mint/cb",
           "minSendable": 2000,
           "maxSendable": 100000000000,
-          "metadata": "[[\"text/plain\",\"Mint fees: 1000,0,21000\"]]",
-          "withdrawLink": "https://cash.example.com/w",
+          "metadata": "[[\"text/plain\",\"Mint a note at cash.example.com\"]]",
           "commentAllowed": 64,
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+          "lnurlcash": {
+            "withdrawLink": "https://cash.example.com/w",
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            }
+          }
         }
       },
       {
@@ -410,16 +416,25 @@
           "callback": "https://cash.example.com/lnurlp/alice/cb",
           "minSendable": 2000,
           "maxSendable": 100000000000,
-          "metadata": "[[\"text/plain\",\"Mint fees: 1000,0,21000\"],[\"text/identifier\",\"alice@cash.example.com\"]]",
-          "withdrawLink": "https://cash.example.com/w",
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+          "metadata": "[[\"text/plain\",\"Pay alice@cash.example.com\"],[\"text/identifier\",\"alice@cash.example.com\"]]",
+          "lnurlcash": {
+            "withdrawLink": "https://cash.example.com/w",
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            }
+          }
         }
       },
       {
         "request": "GET https://cash.example.com/lnurlp/alice/cb?amount=10001000",
         "response": {
           "pr": "<pay pr>",
-          "routes": []
+          "routes": [],
+          "lnurlcash": {
+            "credit": 10000000
+          }
         }
       },
       {
@@ -434,8 +449,10 @@
           "minWithdrawable": 10000000,
           "maxWithdrawable": 10000000,
           "payLink": "https://cash.example.com/.well-known/lnurlp/mint",
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
-          "c": "cs100u1z5k3pp8utwlmy2hqc2ugahe9uxgzupama6a08lwm3kxxegu5xxtn62edg7eujw9xs9p8ad6gpjvrw3lqp52whfhzgx6yr6emr0lyhtqqddyayqqjnrahg"
+          "lnurlcash": {
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "c": "cs100u1z5k3pp8utwlmy2hqc2ugahe9uxgzupama6a08lwm3kxxegu5xxtn62edg7eujw9xs9p8ad6gpjvrw3lqp52whfhzgx6yr6emr0lyhtqqddyayqqjnrahg"
+          }
         }
       },
       {
@@ -454,8 +471,10 @@
           "minWithdrawable": 5000000,
           "maxWithdrawable": 5000000,
           "payLink": "https://cash.example.com/.well-known/lnurlp/mint",
-          "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
-          "c": "cs50u1674xwqej2wu5r767n3cu3gklqvvyeyza34yfr0hkv3jgr6lvg3ck95mkw8xf4wqktpxwcmjfv5amcy0slvp5tt8uhzvgycmq8p0nspsqddyayqq6cv97j"
+          "lnurlcash": {
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "c": "cs50u1674xwqej2wu5r767n3cu3gklqvvyeyza34yfr0hkv3jgr6lvg3ck95mkw8xf4wqktpxwcmjfv5amcy0slvp5tt8uhzvgycmq8p0nspsqddyayqq6cv97j"
+          }
         }
       },
       {
