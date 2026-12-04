@@ -222,25 +222,25 @@
     }
   },
   "fees": {
-    "description": "The credit that fees describe at minting (error: the invoice request is refused; SERVICE's quoted credit may be higher), and a swap's outputs, which keep the value (error true: any reason).",
+    "description": "The credit that fees describe at minting, in whole millisatoshis (error: the invoice request is refused; SERVICE's quoted credit may be higher), and a swap's outputs, which keep the value.",
     "mint": [
       {
         "amount_msat": 100500,
         "base_msat": 0,
         "ppm": 0,
-        "credited_msat": 100000
+        "credited_msat": 100500
       },
       {
         "amount_msat": 100000,
         "base_msat": 1000,
         "ppm": 2000,
-        "credited_msat": 98000
+        "credited_msat": 98800
       },
       {
         "amount_msat": 21000999,
         "base_msat": 1000,
         "ppm": 10,
-        "credited_msat": 20999000
+        "credited_msat": 20999789
       },
       {
         "amount_msat": 2100000000000000,
@@ -314,7 +314,10 @@
         "amounts_msat": [
           4000500
         ],
-        "error": true
+        "values_out_msat": [
+          4000500,
+          5999500
+        ]
       },
       {
         "values_in_msat": [
