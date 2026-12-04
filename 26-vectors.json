@@ -340,7 +340,7 @@
     }
   },
   "transcripts": {
-    "description": "In order, at a SERVICE on cash.example.com with the LUD-25 certificates key and fees {\"base_msat\": 1000, \"ppm\": 0} and an address fee of 21000 msat, where LUD-25's bearer note holds 5000000 msat: alice registers derivation[1]'s account 0 share 0 with registration's proofs, receives a payment and an internal transfer at share notes 0 and 1, moves to share 1 and unregisters. Certificates are at t = 1800000000; <fee pr> is the address-fee invoice and <pay pr> the invoice for a payment to alice; a POST, PUT or DELETE step lists its form-encoded body; an event step marks something that happens outside the requests.",
+    "description": "In order, at a SERVICE on cash.example.com with the LUD-25 certificates key and fees {\"base_msat\": 1000, \"ppm\": 0} and an address fee of 21000 msat, where LUD-25's bearer note holds 5000000 msat: alice registers derivation[1]'s account 0 share 0 with registration's proofs, receives a payment and an internal transfer at share notes 0 and 1, moves to share 1, where a mint comment naming the share's next key is refused, and unregisters. Certificates are at t = 1800000000; <fee pr> is the address-fee invoice and <pay pr> the invoice for a payment to alice; a POST, PUT or DELETE step lists its form-encoded body; an event step marks something that happens outside the requests.",
     "steps": [
       {
         "request": "GET https://cash.example.com/.well-known/lnurlp/mint",
@@ -489,6 +489,13 @@
         "body": "cx1=cx17m2q3d66ulmu5fctjcmj9ujrewzycvxje867mp3ljvdtm9ayy6lqy7wrfw8aelrlw3xl2z9s4neaazmwp676fsrt38j2h6pk0gekennv3tgm8h&sig=7e29a2399100558fdcb370c8ccd9cb0a39bf090d3fcb8b0f4e8b59f7a7d3ac069dadee508c6e04fe4b29dc07527fd18cfadf94588739f1014c73a59fb194a13f&newsig=d6f87ce2969d0b5f1948fa28f1314e72b453d3c21b9a2c3e6c25dfa8ef05c0058288c5f7c106d6665819ffec76a06cb0434446c79fff8b9bb4fa6a69cc3b26e8",
         "response": {
           "status": "OK"
+        }
+      },
+      {
+        "request": "GET https://cash.example.com/lnurlp/mint/cb?amount=10001000&comment=cp1vjfn8g4lxfgfpcgf2w0g2ftug4a30llxtjhm09vwn8x0p9qgdxascpltff",
+        "response": {
+          "status": "ERROR",
+          "reason": "<reason>"
         }
       },
       {
