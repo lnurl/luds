@@ -369,7 +369,11 @@
           "maxWithdrawable": 0,
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
           "lnurlcash": {
-            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            }
           }
         }
       },
@@ -404,6 +408,10 @@
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
           "lnurlcash": {
             "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            },
             "c": "cs100u1jgcktr828wf8y9e7g7q2pm0uwwtyrsu37qqmly6hhe5qh8t3eg64lswgpydavu2vswe70lflhqm0cfcuk8g3lc072qvy7lhh9uxwd6spddyayqqmawudu"
           }
         }
@@ -427,6 +435,10 @@
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
           "lnurlcash": {
             "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            },
             "c": "cs100u1jgcktr828wf8y9e7g7q2pm0uwwtyrsu37qqmly6hhe5qh8t3eg64lswgpydavu2vswe70lflhqm0cfcuk8g3lc072qvy7lhh9uxwd6spddyayqqmawudu"
           }
         }
@@ -559,7 +571,11 @@
           "maxWithdrawable": 0,
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
           "lnurlcash": {
-            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            }
           }
         }
       },
@@ -601,6 +617,10 @@
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
           "lnurlcash": {
             "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            },
             "c": "cs100u1eccz60ln0cmxphq7p7jzu7cj9enrxn6qalsustatrggja3w82ws8ehjnkr2y69tcn23evcn93pcsrpq03tht89ej9n8chqk6k4r0qnqpddyayqq79adug"
           }
         }
@@ -642,7 +662,11 @@
           "maxWithdrawable": 0,
           "payLink": "https://mint.example/.well-known/lnurlp/mint",
           "lnurlcash": {
-            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d"
+            "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            }
           }
         }
       },

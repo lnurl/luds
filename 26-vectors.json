@@ -451,6 +451,10 @@
           "payLink": "https://cash.example.com/.well-known/lnurlp/mint",
           "lnurlcash": {
             "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            },
             "c": "cs100u1z5k3pp8utwlmy2hqc2ugahe9uxgzupama6a08lwm3kxxegu5xxtn62edg7eujw9xs9p8ad6gpjvrw3lqp52whfhzgx6yr6emr0lyhtqqddyayqqjnrahg"
           }
         }
@@ -473,6 +477,10 @@
           "payLink": "https://cash.example.com/.well-known/lnurlp/mint",
           "lnurlcash": {
             "mintPubkey": "035acdbd57663f858be6d61ec4bfcbc99492699010f1451e30a6550f26295e813d",
+            "fees": {
+              "base_msat": 1000,
+              "ppm": 0
+            },
             "c": "cs50u1674xwqej2wu5r767n3cu3gklqvvyeyza34yfr0hkv3jgr6lvg3ck95mkw8xf4wqktpxwcmjfv5amcy0slvp5tt8uhzvgycmq8p0nspsqddyayqq6cv97j"
           }
         }
