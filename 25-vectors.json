@@ -222,7 +222,7 @@
     }
   },
   "fees": {
-    "description": "The credit that fees describe at minting, in whole millisatoshis (error: the invoice request is refused; SERVICE's quoted credit may be higher), and a swap's outputs, which keep the value.",
+    "description": "The credit that fees describe at minting, in whole millisatoshis (error: the invoice request is refused; SERVICE's quoted credit may be higher); a swap's outputs, which keep the value; and a melt's bounds, where pr_amount_msat null is a pr without an amount, paid_msat is what the pr gets and kept_msat what SERVICE keeps of the burned note (error true: the pr is rejected, any reason).",
     "mint": [
       {
         "amount_msat": 100500,
@@ -328,10 +328,81 @@
         ],
         "error": "insufficient value"
       }
+    ],
+    "melt": [
+      {
+        "value_msat": 98800,
+        "minWithdrawable": 98000,
+        "maxWithdrawable": 98800,
+        "pr_amount_msat": 98000,
+        "paid_msat": 98000,
+        "kept_msat": 800
+      },
+      {
+        "value_msat": 98800,
+        "minWithdrawable": 98000,
+        "maxWithdrawable": 98800,
+        "pr_amount_msat": 98400,
+        "paid_msat": 98400,
+        "kept_msat": 400
+      },
+      {
+        "value_msat": 98800,
+        "minWithdrawable": 98000,
+        "maxWithdrawable": 98800,
+        "pr_amount_msat": 98800,
+        "paid_msat": 98800,
+        "kept_msat": 0
+      },
+      {
+        "value_msat": 98800,
+        "minWithdrawable": 98000,
+        "maxWithdrawable": 98800,
+        "pr_amount_msat": null,
+        "paid_msat": 98800,
+        "kept_msat": 0
+      },
+      {
+        "value_msat": 98800,
+        "minWithdrawable": 98000,
+        "maxWithdrawable": 98800,
+        "pr_amount_msat": 97999,
+        "error": true
+      },
+      {
+        "value_msat": 98800,
+        "minWithdrawable": 98000,
+        "maxWithdrawable": 98800,
+        "pr_amount_msat": 98801,
+        "error": true
+      },
+      {
+        "value_msat": 10000000,
+        "minWithdrawable": 10000000,
+        "maxWithdrawable": 10000000,
+        "pr_amount_msat": 10000000,
+        "paid_msat": 10000000,
+        "kept_msat": 0
+      },
+      {
+        "value_msat": 10000000,
+        "minWithdrawable": 10000000,
+        "maxWithdrawable": 10000000,
+        "pr_amount_msat": 9999000,
+        "error": true
+      },
+      {
+        "value_msat": 1999,
+        "minWithdrawable": 1000,
+        "maxWithdrawable": 1999,
+        "pr_amount_msat": 1000,
+        "paid_msat": 1000,
+        "kept_msat": 999
+      }
     ]
   },
   "transcripts": {
-    "description": "In order, at a SERVICE on mint.example with fees {\"base_msat\": 1000, \"ppm\": 0} and no notes yet, which mints the bearer note. Certificates are by the certificates key at t = 1800000000; <mint pr> is the mint invoice, <pr> any BOLT-11 invoice for the note's value or without an amount, <verify> and <verify 2> the unguessable verify URLs of the two melts of <pr>, and <preimage> the preimage of <pr>; <reason> is any reason; a POST step lists its form-encoded body; an event step marks something that happens outside the requests. Key-path notes are A (key_path_spend's) and B to I and unknown, each with sk sha256(\"LUD-25 transcript note <name>\").",
+    "description": "In order, at a SERVICE on mint.example with fees {\"base_msat\": 1000, \"ppm\": 0} and no notes yet, which mints the bearer note. Certificates are by the certificates key at t = 1800000000; <mint pr> is the mint invoice, <pr> any BOLT-11 invoice the note's withdrawRequest allows (here the note's value, a whole number of satoshis) or without an amount, <verify> and <verify 2> the unguessable verify URLs of the two melts of <pr>, and <preimage> the preimage of <pr>; <reason> is any reason; a POST step lists its form-encoded body; an event step marks something that happens outside the requests. Key-path notes are A (key_path_spend's) and B to I and unknown, each with sk sha256(\"LUD-25 transcript note <name>\").",
     "steps": [
       {
         "request": "GET https://mint.example/.well-known/lnurlp/mint",
